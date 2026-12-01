@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#F7F5FF">
+<title>Твій онлайн-курс під ключ за 30 днів</title>
+<meta name="description" content="3 питання за 30 секунд: як створити свій онлайн-курс під ключ і продавати його.">
+<meta property="og:title" content="Твій онлайн-курс під ключ за 30 днів">
+<meta property="og:description" content="Дай відповідь на 3 питання і отримай шаблон структури курсу в подарунок.">
+<meta property="og:image" content="photo/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<script src="config.js"></script>
+<style>
+:root{
+  --bg:#F7F5FF; --card:#FFFFFF; --ink:#14122B; --ink2:#4E4B66; --mute:#8D8AA6;
+  --brand:#6C4DF5; --brand2:#9B7BFF; --brandSoft:#EFEBFF; --brandInk:#3B27B3; --line:#E7E2FA;
+  --ok:#0FA374; --okSoft:#E3F7EF; --hot:#FF5B3A; --hotSoft:#FFF0EB; --gold:#FFB020; --goldSoft:#FFF6E0;
+  --sh:0 1px 2px rgba(20,18,43,.04),0 8px 24px -12px rgba(60,40,160,.18);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+/* увесь інтерфейс масштабується від висоти екрана — нічого не скролиться */
+html{font-size:clamp(12px,min(2.12vh,4.15vw),17px);font-size:clamp(12px,min(2.12dvh,4.15vw),17px)}
+html,body{height:100%;overflow:hidden}
+body{font-family:Manrope,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);line-height:1.3;-webkit-font-smoothing:antialiased;
+  background:radial-gradient(120% 60% at 100% 0%,#E9E2FF 0%,rgba(233,226,255,0) 60%),radial-gradient(90% 50% at 0% 100%,#FFE9E2 0%,rgba(255,233,226,0) 55%),var(--bg)}
+button,input,select{font:inherit;color:inherit}
+b,strong{font-weight:800}
+.app{height:100vh;height:100dvh;max-width:460px;margin:0 auto;position:relative}
+.screen{position:absolute;inset:0;display:none;flex-direction:column;padding:max(.9rem,env(safe-area-inset-top)) 1.1rem max(.9rem,env(safe-area-inset-bottom))}
+.screen.on{display:flex;animation:in .32s cubic-bezier(.2,.7,.2,1)}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.grow{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+.mid{justify-content:center}
+.bottom{flex:none;padding-top:.7rem}
+
+/* ---------- типографіка ---------- */
+h1{font-size:2.1rem;line-height:1.06;letter-spacing:-.035em;font-weight:800}
+h2{font-size:1.62rem;line-height:1.1;letter-spacing:-.03em;font-weight:800}
+.mark{background:linear-gradient(transparent 58%,#FFD86B 58%,#FFD86B 92%,transparent 92%);padding:0 .1em;margin:0 -.1em}
+.hl{color:var(--brand)}
+.sub{color:var(--ink2);font-size:.98rem;font-weight:600;margin-top:.45rem}
+.eyebrow{font-size:.7rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--brand)}
+
+/* ---------- кнопки ---------- */
+.cta{display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;border:0;border-radius:18px;padding:1.05rem 1rem;font-size:1.1rem;font-weight:800;color:#fff;text-decoration:none;
+  background:linear-gradient(135deg,#7A5CFF 0%,#5B3BEF 100%);box-shadow:0 14px 28px -12px rgba(91,59,239,.75),inset 0 1px 0 rgba(255,255,255,.25);cursor:pointer;position:relative;overflow:hidden;transition:transform .12s}
+.cta:active{transform:scale(.98)}
+.cta[disabled]{opacity:.6}
+.cta .arr{display:inline-flex;width:1.6rem;height:1.6rem;border-radius:50%;background:rgba(255,255,255,.22);align-items:center;justify-content:center;font-size:.95rem}
+.cta.shine::after{content:"";position:absolute;top:0;left:-50%;width:35%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.4),transparent);animation:sh 3s infinite}
+@keyframes sh{0%{left:-50%}50%,100%{left:130%}}
+.under{display:flex;justify-content:center;gap:.7rem;color:var(--mute);font-size:.76rem;font-weight:700;margin-top:.5rem}
+.ghost{display:block;text-align:center;text-decoration:none;width:100%;border:1.5px solid var(--line);background:var(--card);border-radius:18px;padding:.95rem;font-weight:800;font-size:1rem;color:var(--ink);margin-top:.55rem}
+
+/* ---------- HERO ---------- */
+.hbar{display:flex;align-items:center;justify-content:space-between;gap:.6rem}
+.who{display:flex;align-items:center;gap:.55rem}
+.ava{width:2.7rem;height:2.7rem;border-radius:50%;object-fit:cover;background:linear-gradient(135deg,#B9A6FF,#7A5CFF);border:2.5px solid #fff;box-shadow:var(--sh);flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800}
+.who b{display:block;font-size:.95rem;line-height:1.1}
+.who span{font-size:.74rem;color:var(--mute);font-weight:700}
+.stat{display:flex;gap:.35rem}
+.stat div{background:var(--card);border-radius:12px;padding:.32rem .5rem;text-align:center;box-shadow:var(--sh);line-height:1.05}
+.stat b{display:block;font-size:.95rem;color:var(--brand)}
+.stat span{font-size:.62rem;color:var(--mute);font-weight:700}
+.pain{margin-top:.7rem;background:var(--card);border-radius:14px;padding:.6rem .8rem;font-size:.95rem;font-weight:700;box-shadow:var(--sh);display:flex;gap:.55rem;align-items:center}
+.pain .i{flex:none;width:2rem;height:2rem;border-radius:10px;background:var(--hotSoft);display:flex;align-items:center;justify-content:center;font-size:1.05rem}
+.pain em{font-style:normal;color:var(--hot)}
+.ticks{display:flex;gap:.8rem;margin-top:.6rem;font-size:.8rem;font-weight:800;color:var(--ink2);white-space:nowrap}
+.ticks span::before{content:"✓";color:var(--ok);margin-right:.25rem}
+.proofh{display:flex;align-items:center;gap:.4rem;margin-top:.8rem;margin-bottom:.45rem;font-size:.8rem;font-weight:800;color:var(--ink2)}
+.stars{color:var(--gold);letter-spacing:-.05em}
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:.45rem;flex:1 1 auto;min-height:6.5rem;max-height:20rem}
+.rev{position:relative;border:0;border-radius:14px;overflow:hidden;cursor:pointer;background:linear-gradient(160deg,#CBBDFF,#8F74FF);box-shadow:var(--sh);padding:0;text-align:left;height:100%}
+.rev video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.rev::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(10,6,30,.82) 100%);z-index:1}
+.rev .play{position:absolute;top:.45rem;right:.45rem;z-index:2;width:1.7rem;height:1.7rem;border-radius:50%;background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.rev .play svg{width:.75rem;height:.75rem;margin-left:.1rem}
+.rev .cap{position:absolute;left:.45rem;right:.4rem;bottom:.45rem;z-index:2;color:#fff}
+.rev .cap b{display:block;font-size:.7rem;line-height:1.1}
+.rev .cap small{display:block;font-size:.62rem;opacity:.85;font-weight:600}
+.rev .cap i{display:block;font-style:normal;font-weight:800;font-size:.68rem;line-height:1.15;margin-top:.2rem;color:#7CF2C4}
+.gift{margin-top:.65rem;display:flex;gap:.6rem;align-items:center;background:var(--goldSoft);border:1.5px dashed #F5C04A;border-radius:14px;padding:.5rem .75rem;font-size:.86rem;font-weight:700;color:#4A3500}
+.gift .i{font-size:1.45rem;flex:none}
+
+/* ---------- питання ---------- */
+.top{display:flex;align-items:center;justify-content:space-between;gap:.8rem;margin-bottom:.75rem}
+.back{background:var(--card);border:0;color:var(--ink2);font-weight:800;font-size:.85rem;padding:.42rem .75rem;border-radius:99px;cursor:pointer;box-shadow:var(--sh)}
+.step{color:var(--mute);font-weight:800;font-size:.8rem}
+.bar{height:.42rem;background:#E6E1F8;border-radius:99px;overflow:hidden;margin-bottom:1.1rem}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#7A5CFF,#B59CFF);border-radius:99px;transition:width .4s ease}
+.opts{display:flex;flex-direction:column;gap:.5rem;margin-top:1rem}
+.opt{display:flex;align-items:center;gap:.75rem;width:100%;text-align:left;background:var(--card);border:1.5px solid transparent;border-radius:16px;padding:.62rem .8rem;font-size:1rem;font-weight:800;cursor:pointer;box-shadow:var(--sh);transition:border-color .15s,background .15s,transform .1s}
+.opt .e{flex:none;width:2.45rem;height:2.45rem;border-radius:12px;background:var(--brandSoft);display:flex;align-items:center;justify-content:center;font-size:1.3rem}
+.opt .t{flex:1;min-width:0}
+.opt small{display:block;font-weight:600;color:var(--mute);font-size:.78rem;margin-top:.08rem}
+.opt .rd{flex:none;width:1.25rem;height:1.25rem;border-radius:50%;border:2px solid #D7D0F5;transition:all .15s}
+.opt:active{transform:scale(.985)}
+.opt.sel{border-color:var(--brand);background:#FBFAFF}
+.opt.sel .rd{border-color:var(--brand);background:var(--brand);box-shadow:inset 0 0 0 3px #fff}
+.opt.best{border-color:#CFC3FF}
+.badge{display:inline-block;margin-left:.3rem;vertical-align:.12em;font-size:.55rem;font-weight:800;color:#fff;background:var(--hot);padding:.16rem .4rem;border-radius:99px;letter-spacing:.03em}
+.roi{margin-top:.75rem;background:var(--okSoft);border-radius:14px;padding:.6rem .8rem;font-size:.9rem;font-weight:600;color:#0B5B42;display:flex;gap:.5rem;align-items:center}
+.roi b{font-weight:800}
+.cost{margin-top:.75rem;background:var(--hotSoft);border-radius:14px;padding:.6rem .8rem;font-size:.9rem;font-weight:700;color:#8A2A12;display:flex;gap:.5rem;align-items:center}
+
+/* ---------- аналіз ---------- */
+.spin{width:4.2rem;height:4.2rem;margin:0 auto 1.2rem;border-radius:50%;border:5px solid #E6E1F8;border-top-color:var(--brand);animation:rot .9s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+.checks{list-style:none;margin:1.2rem auto 0;display:flex;flex-direction:column;gap:.55rem;width:100%}
+.checks li{display:flex;gap:.6rem;align-items:center;background:var(--card);border-radius:14px;padding:.65rem .8rem;font-weight:700;font-size:.92rem;box-shadow:var(--sh);opacity:0;transform:translateY(6px);transition:all .35s}
+.checks li.on{opacity:1;transform:none}
+.checks li i{font-style:normal;flex:none;width:1.4rem;height:1.4rem;border-radius:50%;background:var(--okSoft);color:var(--ok);font-weight:800;font-size:.8rem;display:flex;align-items:center;justify-content:center}
+
+/* ---------- офер ---------- */
+.okpill{display:inline-flex;align-items:center;gap:.35rem;background:var(--okSoft);color:var(--ok);font-weight:800;font-size:.8rem;padding:.4rem .7rem;border-radius:99px}
+.diag{margin-top:.7rem;background:var(--card);border-radius:16px;padding:.7rem .85rem;font-size:.92rem;font-weight:600;box-shadow:var(--sh)}
+.diag .k{display:block;font-size:.66rem;font-weight:800;color:var(--mute);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.2rem}
+.diag b{color:var(--brand)}
+.stack{margin-top:.6rem;background:var(--card);border-radius:18px;border:2px solid var(--brand);padding:.75rem .85rem;box-shadow:0 16px 30px -18px rgba(91,59,239,.6);position:relative}
+.stack-h{display:flex;justify-content:space-between;align-items:flex-start;gap:.5rem}
+.stack-h b{font-size:1rem;line-height:1.15}
+.stack-h small{display:block;font-size:.74rem;color:var(--mute);font-weight:700;margin-top:.15rem}
+.price{flex:none;text-align:right;line-height:1}
+.price b{font-size:1.25rem;color:var(--ok)}
+.price small{display:block;font-size:.62rem;color:var(--mute);font-weight:800;margin-top:.15rem}
+.stack ul{list-style:none;margin-top:.55rem;display:flex;flex-direction:column;gap:.4rem}
+.stack li{display:flex;gap:.55rem;font-size:.88rem;line-height:1.25;font-weight:600}
+.stack li i{font-style:normal;flex:none;width:1.3rem;height:1.3rem;border-radius:8px;background:var(--brandSoft);color:var(--brand);font-weight:800;font-size:.72rem;display:flex;align-items:center;justify-content:center;margin-top:.05rem}
+.guar{margin-top:.6rem;display:flex;gap:.6rem;align-items:center;font-size:.8rem;font-weight:600;color:var(--ink2);background:var(--okSoft);border-radius:14px;padding:.55rem .75rem}
+.guar .i{font-size:1.3rem;flex:none}
+.guar b{color:var(--ink)}
+.scar{display:flex;align-items:center;justify-content:center;gap:.4rem;text-align:center;font-size:.78rem;color:var(--hot);font-weight:800;margin-bottom:.5rem}
+.dot{width:.5rem;height:.5rem;border-radius:50%;background:var(--hot);box-shadow:0 0 0 0 rgba(255,91,58,.6);animation:pl 1.6s infinite}
+@keyframes pl{70%{box-shadow:0 0 0 .5rem rgba(255,91,58,0)}100%{box-shadow:0 0 0 0 rgba(255,91,58,0)}}
+
+/* ---------- форма ---------- */
+.meet{display:flex;gap:.35rem;margin-top:.6rem;flex-wrap:nowrap}
+.meet span{flex:1;background:var(--card);border-radius:12px;padding:.42rem .3rem;text-align:center;font-size:.72rem;font-weight:800;color:var(--ink2);box-shadow:var(--sh);white-space:nowrap}
+.f{display:flex;flex-direction:column;gap:.55rem;margin-top:.75rem;flex:1 1 auto;min-height:0}
+.fend{margin-top:auto;display:flex;flex-direction:column;gap:.5rem}
+.row{display:flex;gap:.5rem}
+.lbl{font-size:.74rem;font-weight:800;color:var(--ink2);margin-bottom:.28rem}
+.inp,.sel{width:100%;height:3.05rem;border:1.5px solid var(--line);border-radius:14px;background:var(--card);padding:0 .85rem;font-size:16px;font-weight:600;outline:none;appearance:none;-webkit-appearance:none;transition:border-color .15s}
+.sel{background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 10l5 5 5-5' fill='none' stroke='%238D8AA6' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") right .6rem center/1.2rem no-repeat;padding-right:2rem}
+.inp:focus,.sel:focus{border-color:var(--brand)}
+.inp.err,.sel.err{border-color:var(--hot);background:#FFF7F4}
+.tz{font-size:.72rem;color:var(--mute);font-weight:700;margin-top:-.2rem}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem}
+.seg button{height:2.55rem;border:1.5px solid var(--line);background:var(--card);border-radius:12px;font-weight:800;font-size:.86rem;cursor:pointer}
+.seg button.on{border-color:var(--brand);background:var(--brandSoft);color:var(--brandInk)}
+.hp{position:absolute;left:-9999px;opacity:0}
+.msg{font-size:.8rem;color:var(--hot);font-weight:700;min-height:1em;text-align:center}
+
+/* ---------- дякую ---------- */
+.big{font-size:3.2rem;text-align:center;line-height:1}
+.when{margin-top:.9rem;background:var(--card);border:2px solid var(--brand);border-radius:18px;padding:.85rem;text-align:center;box-shadow:var(--sh)}
+.when b{display:block;font-size:1.25rem}
+.when span{display:block;font-size:.82rem;color:var(--ink2);font-weight:600;margin-top:.2rem}
+.homework{margin-top:.7rem;background:var(--goldSoft);border-radius:16px;padding:.7rem .85rem;font-size:.88rem;font-weight:600;color:#4A3500}
+.homework b{display:block;margin-bottom:.2rem}
+
+/* ---------- відео ---------- */
+.modal{position:fixed;inset:0;background:rgba(10,8,25,.9);display:none;align-items:center;justify-content:center;z-index:50;padding:1rem}
+.modal.on{display:flex}
+.modal video{max-width:100%;max-height:84vh;border-radius:18px;background:#000}
+.modal .x{position:absolute;top:max(1rem,env(safe-area-inset-top));right:1rem;width:2.6rem;height:2.6rem;border-radius:50%;border:0;background:#fff;font-size:1.35rem;font-weight:800;cursor:pointer}
+
+
+/* hero v3 */
+.ring{flex:none;padding:2px;border-radius:50%;background:conic-gradient(from 200deg,#FF2D55,#FF8A3D,#7A5CFF,#25F4EE,#FF2D55)}
+.ring .ava{width:2.85rem;height:2.85rem;border:2px solid #fff;box-shadow:none;display:block}
+.hook{margin-top:.75rem;display:inline-block;align-self:flex-start;background:var(--ink);color:#fff;font-size:.82rem;font-weight:700;padding:.4rem .7rem;border-radius:10px;line-height:1.25}
+.hook b{color:#FFD86B}
+#s-hero h1{margin-top:.65rem}
+.sub2{margin-top:.4rem;font-size:.92rem;font-weight:600;color:var(--ink2)}
+.sub2 b{color:var(--ink)}
+.evenif{list-style:none;margin-top:.35rem;display:flex;flex-direction:column;gap:.22rem}
+.evenif li{display:flex;gap:.45rem;align-items:flex-start;font-size:.86rem;line-height:1.25;color:var(--ink2);font-weight:600}
+.evenif li b{color:var(--ink)}
+.evenif i{font-style:normal;flex:none;width:1.15rem;height:1.15rem;border-radius:50%;background:var(--ok);color:#fff;font-size:.66rem;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:.05rem}
+#s-hero .pain{margin-top:.75rem;font-size:.86rem;font-weight:600;line-height:1.28;padding:.55rem .75rem;border-left:3px solid var(--hot)}
+#s-hero .pain em{font-weight:800}
+#s-hero .pain s{text-decoration-color:var(--hot);text-decoration-thickness:2px;color:var(--mute)}
+#s-hero .proofh{margin-top:.6rem;justify-content:center}
+.gift{align-items:flex-start;line-height:1.28;font-weight:600;font-size:.82rem}
+.gift .gt{display:block;font-weight:800;font-size:.86rem;margin-bottom:.1rem}
+.gift .plus{color:#C27A00;font-weight:800}
+.rev img.pst{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+.aff{background:var(--okSoft);color:var(--ink);border-radius:14px;padding:.6rem .8rem;font-size:.88rem;font-weight:700;line-height:1.3;margin:.2rem 0 .6rem}
+.aff:empty{display:none}
+.why{font-size:.86rem;line-height:1.35;color:var(--ink);background:var(--card);border-left:3px solid var(--brand);border-radius:10px;padding:.55rem .75rem;margin:.1rem 0 .7rem;box-shadow:var(--sh)}
+@media(max-height:640px){.why{font-size:.8rem;padding:.45rem .6rem}}
+.hav{display:flex;align-items:center;gap:.6rem;margin-top:.7rem;font-size:.82rem;font-weight:700;color:var(--mute);line-height:1.25}
+.hav b{color:var(--ink)}
+.hav .avs{display:flex;flex:none}
+.hav .avs img{width:2rem;height:2rem;border-radius:50%;object-fit:cover;border:2px solid #fff;margin-left:-.55rem}
+.hav .avs img:first-child{margin-left:0}
+@media(max-height:640px){.hav{display:none}}
+.phhint{font-size:.78rem;line-height:1.3;color:var(--mute);margin:-.15rem .2rem .1rem}
+.tmsg{margin:.4rem 0 .6rem}
+.tmsgt{text-align:center;font-size:.85rem;font-weight:700;color:var(--mute);margin-bottom:.45rem}
+.getl{background:var(--card);border-radius:16px;padding:.8rem .9rem;box-shadow:var(--sh);font-size:.9rem;line-height:1.35}
+.getl ul{list-style:none;margin-top:.4rem;display:flex;flex-direction:column;gap:.3rem;font-weight:600}
+.qproof{margin-top:auto;padding-top:.8rem;text-align:center;font-size:.8rem;font-weight:700;color:var(--mute)}
+.host{display:flex;align-items:center;gap:.65rem;margin-bottom:1rem;background:var(--card);border-radius:18px;padding:.6rem .75rem;box-shadow:var(--sh)}
+.host .ava{width:3.1rem;height:3.1rem}
+.host small{display:block;font-size:.7rem;font-weight:800;color:var(--mute);text-transform:uppercase;letter-spacing:.08em}
+.host b{display:block;font-size:1.05rem;line-height:1.15}
+.host span:not(.ring){font-size:.78rem;color:var(--ink2);font-weight:700}
+@media (max-height:700px){.host{display:none}}
+.next{list-style:none;margin-top:.7rem;display:flex;flex-direction:column;gap:.4rem}
+.next li{display:flex;gap:.55rem;align-items:center;font-size:.88rem;font-weight:600;color:var(--ink2)}
+.next li b{color:var(--ink)}
+.next li i{font-style:normal;flex:none;width:1.45rem;height:1.45rem;border-radius:50%;background:var(--brand);color:#fff;font-weight:800;font-size:.75rem;display:flex;align-items:center;justify-content:center}
+.cdiag{margin-top:0;font-size:.86rem;padding:.55rem .75rem}
+.cstack{margin-top:.5rem;padding:.6rem .75rem}
+.cstack ul{margin-top:.4rem;gap:.28rem}
+.cstack li{font-size:.84rem}
+#s-book .f{margin-top:1rem;gap:.6rem}
+#s-book h2{margin-top:.4rem}
+.frev .proofh{margin:0 0 .35rem;justify-content:center}
+.frev .revs{height:8.5rem;flex:none;min-height:0;max-height:none}
+@media (max-height:600px){.btop{display:none}}
+/* перший екран: рівномірно по висоті + крупніше на високих телефонах */
+#s-hero .grow.mid{justify-content:space-evenly}
+@media (min-height:740px){
+  #s-hero h1{font-size:2.55rem}
+  #s-hero .sub2{font-size:1.02rem}
+  #s-hero .evenif li{font-size:.98rem}
+  #s-hero .evenif{gap:.4rem;margin-top:.55rem}
+  #s-hero .pain{font-size:.98rem;padding:.75rem .9rem}
+  #s-hero .gift{font-size:.92rem;padding:.75rem .9rem}
+  #s-hero .gift .gt{font-size:.98rem}
+}
+@media (max-height:600px){.hide-sm{display:none!important}}
+/* ---------- месенджери (копія 22.10) ---------- */
+.mess{display:flex;flex-direction:column;gap:.5rem;padding-top:.75rem;flex:none}
+.or{display:flex;align-items:center;gap:.6rem;font-size:.8rem;font-weight:700;color:var(--ink2);text-align:center}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.mrow{display:grid;grid-template-columns:repeat(2,1fr);gap:.45rem}
+.mbtn{display:flex;align-items:center;justify-content:center;gap:.35rem;width:100%;border-radius:14px;padding:.72rem .3rem;font-size:.9rem;font-weight:800;color:#fff;text-decoration:none;box-shadow:0 12px 22px -14px rgba(20,18,43,.55);cursor:pointer;transition:transform .1s}
+.mbtn:active{transform:scale(.98)}
+.mbtn svg{width:1rem;height:1rem;flex:none}
+.mbtn.wa{background:#1FAF55}.mbtn.tg{background:#229ED9}.mbtn.vb{background:#7360F2}
+.mhint{text-align:center;font-size:.78rem;font-weight:700;color:var(--mute);line-height:1.3}
+.mhint.ok{color:var(--ok)}
+.nomsg{background:none;border:0;color:var(--brand);font-weight:800;font-size:.86rem;padding:.3rem;cursor:pointer;text-decoration:underline;text-underline-offset:3px;font-family:inherit}
+#s-book .f{flex:none;margin-top:auto}
+.btop{margin-top:.9rem}
+.btop .frev .proofh{justify-content:flex-start}
+.bfoot{padding-top:.5rem}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ===================== 0. ПЕРШИЙ ЕКРАН ===================== -->
+  <section class="screen on" id="s-hero">
+    <div class="hbar">
+      <div class="who"><span class="ring"><img class="ava" id="ava" alt=""></span><div><b id="aName"></b><span id="aBadge"></span></div></div>
+      <div class="stat"><div><b id="stS"></b><span>учнів</span></div><div><b id="stC"></b><span>за 5 міс</span></div></div>
+    </div>
+    <div class="grow mid">
+      <div class="pain top"><span class="i">💸</span><span>Знання є, а грошей з них <s>поки немає</s>? Перетвори їх на <em>курс, який продає.</em></span></div>
+<div class="hblock">
+      <h1>Заробляй на своїх знаннях: <span class="hl">курс під ключ</span> <span class="mark">за&nbsp;30&nbsp;днів</span></h1>
+      <p class="sub2">Створю курс і систему продажів. Твоя ціль — $5&nbsp;000 на місяць? <b>(Це всього 17&nbsp;учнів по&nbsp;$300 — легко!)</b></p>
+      <ul class="evenif">
+        <li><i>✓</i><span><b>Не знаєш, з чого почати?</b> Дам покроковий план</span></li>
+        <li><i>✓</i><span><b>Немає підписників?</b> Учні прийдуть з реклами</span></li>
+        <li><i>✓</i><span><b>Боїшся продавати?</b> Навчу продавати дорого і проведу до перших оплат</span></li>
+      </ul>
+      <div class="hav"><span>Мій курс купили <b>понад 100 людей — $21&nbsp;000+ чистими за останні 5 місяців</b>. Покажу, як саме</span></div>
+      </div>
+      <div class="gift">
+        <span class="i">🎁</span>
+        <span><span class="gt">Подарунок:</span>шаблон курсу <span class="plus">+</span> калькулятор доходу з курсу</span>
+      </div>
+    </div>
+    <div class="bottom">
+      <button class="cta shine" data-go="q1" data-ev="QuizStart">Отримати свій план <span class="arr">→</span></button>
+      <div class="under"><span>⏱ 30 секунд</span><span>3 питання</span><span>🎁 подарунок</span></div>
+    </div>
+  </section>
+
+  <!-- ===================== 1. НІША ===================== -->
+  <section class="screen" id="s-q1">
+    <div class="top"><button class="back" data-back>← Назад</button><span class="step">1 / 3 · 🎁</span></div>
+    <div class="bar"><i style="width:33%"></i></div>
+    <h2>За що тобі вже платять гроші?</h2>
+    <p class="sub">Обери свою сферу — під неї складу план курсу</p>
+    <div class="opts" data-q="niche">
+      <button class="opt" data-v="expert"><span class="e">🧠</span><span class="t">Коуч / психолог / консультант</span><span class="rd"></span></button>
+      <button class="opt" data-v="beauty"><span class="e">💅</span><span class="t">Краса / здоров'я / нутриціологія</span><span class="rd"></span></button>
+      <button class="opt" data-v="teach"><span class="e">🎓</span><span class="t">Викладач / мови / навчання</span><span class="rd"></span></button>
+      <button class="opt" data-v="business"><span class="e">💼</span><span class="t">Бізнес / маркетинг / фінанси</span><span class="rd"></span></button>
+      <button class="opt" data-v="craft"><span class="e">🎨</span><span class="t">Творчість / рукоділля / кулінарія</span><span class="rd"></span></button>
+      <button class="opt" data-v="unsure"><span class="e">🌱</span><span class="t">Інше</span><span class="rd"></span></button>
+    </div>
+    <div class="qproof hide-sm"><span class="stars">★★★★★</span> <span class="qp"></span></div>
+  </section>
+
+  <!-- ===================== 2. ЕТАП ===================== -->
+  <section class="screen" id="s-q2">
+    <div class="top"><button class="back" data-back>← Назад</button><span class="step">2 / 3 · 🎁</span></div>
+    <div class="bar"><i style="width:66%"></i></div>
+    <p class="aff" id="aff1"></p>
+    <h2>Скільки ти хочеш заробляти на своїх знаннях?</h2>
+    <p class="sub">Обери свою мету — під неї складу план</p>
+    <div class="opts" data-q="stage">
+      <button class="opt" data-v="first1000"><span class="e">💵</span><span class="t">Перші $1 000 з продажу курсу</span><span class="rd"></span></button>
+      <button class="opt" data-v="income"><span class="e">💰</span><span class="t">Дохід від $5 000 на місяць</span><span class="rd"></span></button>
+      <button class="opt" data-v="self"><span class="e">🕊</span><span class="t">Працювати на себе, а не «на заробітках»</span><span class="rd"></span></button>
+    </div>
+    <div class="qproof hide-sm"><span class="stars">★★★★★</span> <span class="qp"></span></div>
+  </section>
+
+  <!-- ===================== 3. ГОТОВНІСТЬ (фільтр) ===================== -->
+  <section class="screen" id="s-q3">
+    <div class="top"><button class="back" data-back>← Назад</button><span class="step">3 / 3 · 🎁</span></div>
+    <div class="bar"><i style="width:92%"></i></div>
+    <p class="aff">🎁 Подарунок уже твій. Останнє питання</p>
+    <h2 id="q3h">Готова/ий вкласти в себе, щоб отримати результат швидше?</h2>
+    <p class="why">💡 Самому — пів року на курс, сайт і рекламу. Зі мною — готовий курс і система продажів уже за 30 днів.</p>
+    <div class="opts" data-q="pay">
+      <button class="opt" data-v="mentor"><span class="e">🚀</span><span class="t">Так, якщо бачу чіткий план дій</span><span class="rd"></span></button>
+      <button class="opt" data-v="parts"><span class="e">💳</span><span class="t">Так, якщо є оплата частинами</span><span class="rd"></span></button>
+      <button class="opt" data-v="free"><span class="e">🤔</span><span class="t">Поки ні</span><span class="rd"></span></button>
+    </div>
+    <div class="qproof hide-sm"><span class="stars">★★★★★</span> <span class="qp"></span></div>
+  </section>
+
+  <!-- ===================== 3.5 АНАЛІЗ ===================== -->
+  <section class="screen" id="s-wait">
+    <div class="grow mid">
+      <div class="spin"></div>
+      <h2 style="text-align:center">Складаю твій план…</h2>
+      <ul class="checks" id="checks"></ul>
+    </div>
+  </section>
+
+  <!-- ===================== 4. ОФЕР ===================== -->
+
+  <!-- ===================== 5. ЗАПИС ===================== -->
+  <section class="screen" id="s-book">
+    <div class="top"><button class="back" data-back>← Назад</button><span class="okpill">✓ Ти підходиш</span></div>
+    <div style="display:none"><div id="diag"></div><span id="meetLine"></span></div>
+    <h2>✅ Твій план запуску готовий</h2>
+    <p class="sub" id="bSub">Залиш номер — надішлю план і домовимось про <b>безкоштовний</b> розбір твого курсу.</p>
+    <div class="btop"><div class="getl"><b>Що ти отримаєш під ключ:</b><ul>
+      <li>✓ Разом складемо <b>твій курс</b>: уроки, ціну і бонуси — щоб купували</li>
+      <li>✓ Сам налаштую платформу і базу учнів — тобі тільки знімати</li>
+      <li>✓ Зроблю <b>твій сайт і квіз</b>, з якого йдуть заявки</li>
+      <li>✓ Налаштую рекламу і дам план продажу на 30 днів</li>
+      <li>✓ <b>Навчу продавати</b> і проведу за руку до перших оплат</li>
+      <li>🎁 <b>Бонус:</b> мої курси з TikTok і реклами — сам приводитимеш учнів на свій курс</li></ul></div>
+      <div style="display:none"><span id="proofH"></span><div id="revs"></div></div></div>
+    <form class="f" id="form" novalidate autocomplete="on">
+      <input class="inp" id="name" placeholder="Твоє ім'я" autocomplete="given-name" maxlength="40">
+      <div style="display:none">
+        <div class="seg" id="msgr"><button type="button" data-v="Дзвінок" class="on">Дзвінок</button></div>
+      </div>
+      <div class="row">
+        <select class="sel" id="code" aria-label="Код країни" style="flex:0 0 8rem;padding-left:.6rem;padding-right:1.4rem"></select>
+        <input class="inp" id="phone" type="tel" inputmode="tel" placeholder="Номер телефону" autocomplete="tel-national" maxlength="16">
+      </div>
+      <p class="phhint">⚠️ Перевір, чи правильно написаний номер і код країни</p>
+      <div style="display:none">
+        <select class="sel" id="day" aria-label="День"></select>
+        <select class="sel" id="time" aria-label="Час"></select>
+      </div>
+      <input class="hp" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="msg" id="formMsg"></div>
+      <button class="cta shine" id="submit" type="submit">Отримати свій план <span class="arr">→</span></button>
+    </form>
+    <div class="bfoot">
+      <div class="under"><span>🔒 Без спаму і без тиску</span></div>
+    </div>
+  </section>
+
+  <!-- ===================== 6. ДЯКУЮ ===================== -->
+  <section class="screen" id="s-thanks">
+    <div class="grow mid">
+      <div class="big hide-sm">🎉</div>
+      <h2 style="text-align:center;margin-top:.5rem"><span id="tName"></span>, місце за тобою!</h2>
+      <div class="when"><b id="tWhen"></b><span id="tVia"></span></div>
+      <ol class="next">
+        <li><i>1</i><span>Протягом <b id="tReply"></b> напишу тобі в <b id="tMsgr"></b></span></li>
+        <li><i>2</i><span>Відповідай і обери <b>зручний для тебе час</b></span></li>
+        <li><i>3</i><span>Надішлю посилання — підключишся <b>одним натиском</b></span></li>
+      </ol>
+      <div class="homework"><b>✍️ Щоб розбір дав максимум</b>запиши одним реченням: чого ти навчаєш і скільки людей уже пройшли через тебе.</div>
+    </div>
+    <div class="bottom"><button class="cta" id="tCal" type="button" style="display:none">📅 Додати в календар</button><a class="cta" id="tScripts" target="_blank" rel="noopener">🎁 Забрати шаблон курсу в Telegram</a></div>
+  </section>
+
+  <!-- ===================== 7. БЕЗКОШТОВНИЙ ШЛЯХ ===================== -->
+  <section class="screen" id="s-free">
+    <div class="top"><button class="back" data-back>← Назад</button><span></span></div>
+    <div class="grow mid">
+      <div class="big">🎁</div>
+      <h2 style="text-align:center;margin-top:.6rem">Твій подарунок уже чекає</h2>
+      <p class="sub" style="text-align:center">Почни сьогодні — поки є натхнення.</p>
+      <div class="diag" style="margin-top:1rem">📌 Напиши мені в Telegram слово «КУРС» <b id="fName"></b> — і я надішлю шаблон структури курсу.</div>
+      <div class="diag" style="margin-top:.5rem;font-size:.82rem;color:var(--ink2)">Особисті розбори — для тих, хто готовий запускати курс зі мною.</div>
+    </div>
+    <div class="bottom">
+      <a class="cta" id="fScripts" target="_blank" rel="noopener">📥 Отримати шаблон у Telegram</a>
+    </div>
+  </section>
+</div>
+
+<div class="modal" id="modal"><button class="x" id="mx" aria-label="Закрити">×</button><video id="mv" controls playsinline preload="none"></video></div>
+
+<script>
+(function(){
+  var C=window.CONFIG, $=function(s){return document.querySelector(s)}, $$=function(s){return [].slice.call(document.querySelectorAll(s))};
+  var A={niche:null,stage:null,pay:null}, hist=['hero'];
+  var eventId='q'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+
+  /* ---------- Meta Pixel ---------- */
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  var PXON=/^\d{10,20}$/.test(String(C.PIXEL_ID||'')); if(PXON){fbq('set','autoConfig',false,C.PIXEL_ID); fbq('init',C.PIXEL_ID,window.__AM||{}); fbq('track','PageView');}
+  function px(n,d,std){if(!PXON)return;try{std?fbq('track',n,d||{},{eventID:eventId+'_'+n}):fbq('trackCustom',n,d||{})}catch(e){}}
+
+  var qs=new URLSearchParams(location.search), utm={};
+  ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid'].forEach(function(k){if(qs.get(k))utm[k]=qs.get(k)});
+
+  /* ---------- Наповнення з config.js ---------- */
+  var ava=$('#ava'); ava.src=C.AUTHOR_PHOTO; ava.onerror=function(){ava.removeAttribute('src');ava.style.minWidth='2.7rem'};
+  $('#aName').textContent=C.AUTHOR_NAME; $('#aBadge').textContent=C.AUTHOR_BADGE;
+  $('#stS').textContent=C.STUDENTS; $('#stC').textContent=C.COUNTRIES;
+  $('#proofH').textContent=C.STUDENTS+' учнів вже отримують клієнтів';
+  $('#revs').innerHTML=C.REVIEWS.map(function(r,i){
+    return '<button class="rev" data-i="'+i+'"><img class="pst" src="'+(r.poster||r.video.replace(/\.mp4$/,'.jpg'))+'" alt="">'+
+      '<span class="play"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z" fill="#14122B"/></svg></span>'+
+      '<span class="cap"><b>'+r.name+'</b><small>'+r.niche+'</small><i>'+r.result+'</i></span></button>';
+  }).join('');
+  $$('#revs img.pst').forEach(function(im,k){im.onerror=function(){var v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='metadata';v.src=C.REVIEWS[k].video+'#t=0.6';im.replaceWith(v)}});
+  $$('.qp').forEach(function(e){e.textContent=C.STUDENTS+' учнів купили мій курс'});
+  $('#meetLine').textContent='під твою нішу · розбираємо на відеодзвінку';
+  
+
+  /* ---------- Навігація ---------- */
+  function show(id,push){
+    $$('.screen').forEach(function(s){s.classList.remove('on')}); $('#s-'+id).classList.add('on');
+    if(push!==false){hist.push(id); try{history.pushState({s:id},'')}catch(e){}}
+  }
+  window.addEventListener('popstate',function(){ if(hist.length>1){hist.pop(); show(hist[hist.length-1],false)} });
+  $$('[data-back]').forEach(function(b){b.addEventListener('click',function(){history.back()})});
+  $$('[data-go]').forEach(function(b){b.addEventListener('click',function(){ if(b.dataset.ev)px(b.dataset.ev); if(b.dataset.go==='book')px('BookOpen'); show(b.dataset.go) })});
+
+  /* ---------- Персоналізація ---------- */
+  var NICHE={
+    expert:{n:'Коучі і психологи',l:'Коуч / психолог',a:''},
+    beauty:{n:'Краса і здоров\'я',l:'Краса / здоров\'я',a:''},
+    teach:{n:'Викладачі',l:'Навчання',a:''},
+    business:{n:'Бізнес і фінанси',l:'Бізнес / фінанси',a:''},
+    craft:{n:'Творчість',l:'Творчість / кулінарія',a:''},
+    unsure:{n:'Експерт',l:'Інше',a:''}
+  };
+  var STAGE={
+    first1000:{l:'Перші $1 000',g:'заробити перші $1 000 на курсі',d:''},
+    income:{l:'Дохід від $5 000',g:'вийти на $5 000 на місяць',d:''},
+    self:{l:'Працювати на себе',g:'почати працювати на себе',d:''},
+        first:{l:'—',g:'отримати результат',d:''}
+  };
+
+  /* ---------- Відповіді ---------- */
+  $$('.opts').forEach(function(box){
+    box.addEventListener('click',function(e){
+      var b=e.target.closest('.opt'); if(!b)return;
+      box.querySelectorAll('.opt').forEach(function(o){o.classList.remove('sel')}); b.classList.add('sel');
+      var q=box.dataset.q; A[q]=b.dataset.v;
+      setTimeout(function(){
+        if(q==='niche'){px('QuizQ1',{niche:A.niche}); var nn=NICHE[A.niche]||NICHE.unsure; $('#aff1').textContent='✓ Чудово! Підберу формат курсу саме для твоєї ніші'; show('q2')}
+        else if(q==='stage'){px('QuizQ2',{niche:A.niche,stage:A.stage}); var gg=STAGE[A.stage]||STAGE.first; $('#q3h').textContent='Готова/ий вкласти в себе, щоб '+gg.g+' швидше?'; show('q3')}
+        else if(A.pay==='free'){px('QuizFree',{niche:A.niche,stage:A.stage}); $('#fScripts').href=C.TG_FREE; $('#fName').textContent='«'+C.TG_FREE_NAME+'»'; show('free')}
+        else{px('QuizQualified',{niche:A.niche,stage:A.stage,pay:A.pay}); analyse()}
+      },230);
+    });
+  });
+
+  function analyse(){
+    var n=NICHE[A.niche]||NICHE.unsure, s=STAGE[A.stage]||STAGE.first;
+    $('#diag').innerHTML='<span class="k">Твій діагноз · '+n.n+'</span>'+s.d;
+    var items=['Ніша: '+n.l,'Мета: '+s.l,'Шукаю вільне місце на розбір'];
+    $('#checks').innerHTML=items.map(function(t){return '<li><i>✓</i>'+t+'</li>'}).join('');
+    $$('.screen').forEach(function(x){x.classList.remove('on')}); $('#s-wait').classList.add('on');
+    var li=$$('#checks li'); li.forEach(function(el,k){setTimeout(function(){el.classList.add('on')},350+k*450)});
+    setTimeout(function(){px('BookOpen');setLinks();show('book')},1900);
+  }
+
+  /* ---------- Відео ---------- */
+  var modal=$('#modal'), mv=$('#mv');
+  $('#revs').addEventListener('click',function(e){
+    var b=e.target.closest('.rev'); if(!b)return; var r=C.REVIEWS[+b.dataset.i];
+    px('ReviewPlay',{who:r.name}); mv.poster=(r.poster||r.video.replace(/\.mp4$/,'.jpg')); mv.src=r.video; modal.classList.add('on'); mv.play().catch(function(){});
+  });
+  function closeM(){mv.pause(); mv.removeAttribute('src'); mv.load(); modal.classList.remove('on')}
+  $('#mx').addEventListener('click',closeM); modal.addEventListener('click',function(e){if(e.target===modal)closeM()});
+
+  /* ---------- Дні та час (центральноєвропейський) ---------- */
+  function partsIn(tz,d){var o={};new Intl.DateTimeFormat('en-GB',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(d).forEach(function(x){o[x.type]=x.value});return o}
+  var now=new Date(), nb=partsIn(C.BOOK_TZ,now), nowH=(+nb.hour%24)+(+nb.minute)/60;
+  var WD=['Нд','Пн','Вт','Ср','Чт','Пт','Сб'], days=[];
+  for(var i=0;i<14&&days.length<C.BOOK_DAYS_AHEAD;i++){
+    var p=partsIn(C.BOOK_TZ,new Date(now.getTime()+i*864e5)), wd=new Date(Date.UTC(+p.year,+p.month-1,+p.day)).getUTCDay();
+    if(C.BOOK_WEEKDAYS.indexOf(wd)<0)continue;
+    if(i===0&&!C.BOOK_TIMES.some(function(t){return +t.split(':')[0]>nowH+1}))continue;
+    days.push({i:i,label:(i===0?'Сьогодні':i===1?'Завтра':WD[wd])+', '+(+p.day)+'.'+p.month,iso:p.year+'-'+p.month+'-'+p.day});
+  }
+  var daySel=$('#day'), timeSel=$('#time');
+  daySel.innerHTML='<option value="">Будь-який день</option>'+days.map(function(d,k){return '<option value="'+k+'">'+d.label+'</option>'}).join('');
+  function fillTimes(){var d=days[+daySel.value];timeSel.innerHTML='<option value="">Будь-коли</option>'+C.BOOK_TIMES.filter(function(t){return !d||d.i!==0||+t.split(':')[0]>nowH+1}).map(function(t){return '<option>'+t+'</option>'}).join('')}
+  fillTimes();
+  daySel.addEventListener('change',function(){fillTimes();daySel.classList.remove('err')});
+  timeSel.addEventListener('change',function(){timeSel.classList.remove('err')});
+
+  /* ---------- Код країни ---------- */
+  var userTZ=Intl.DateTimeFormat().resolvedOptions().timeZone||'';
+  var CODES=[['+48','🇵🇱','Europe/Warsaw'],['+49','🇩🇪','Europe/Berlin'],['+420','🇨🇿','Europe/Prague'],['+421','🇸🇰','Europe/Bratislava'],['+39','🇮🇹','Europe/Rome'],['+34','🇪🇸','Europe/Madrid'],['+351','🇵🇹','Europe/Lisbon'],['+33','🇫🇷','Europe/Paris'],['+31','🇳🇱','Europe/Amsterdam'],['+32','🇧🇪','Europe/Brussels'],['+43','🇦🇹','Europe/Vienna'],['+41','🇨🇭','Europe/Zurich'],['+353','🇮🇪','Europe/Dublin'],['+44','🇬🇧','Europe/London'],['+45','🇩🇰','Europe/Copenhagen'],['+46','🇸🇪','Europe/Stockholm'],['+47','🇳🇴','Europe/Oslo'],['+358','🇫🇮','Europe/Helsinki'],['+370','🇱🇹','Europe/Vilnius'],['+371','🇱🇻','Europe/Riga'],['+372','🇪🇪','Europe/Tallinn'],['+36','🇭🇺','Europe/Budapest'],['+40','🇷🇴','Europe/Bucharest'],['+359','🇧🇬','Europe/Sofia'],['+30','🇬🇷','Europe/Athens'],['+385','🇭🇷','Europe/Zagreb'],['+373','🇲🇩','Europe/Chisinau'],['+995','🇬🇪','Asia/Tbilisi'],['+380','🇺🇦','Europe/Kyiv'],['+1','🇺🇸','America/New_York']];
+  var code=$('#code'); code.innerHTML=CODES.map(function(c){return '<option value="'+c[0]+'">'+c[1]+' '+c[0]+'</option>'}).join('');
+  var g=CODES.filter(function(c){return c[2]===userTZ||(userTZ==='Europe/Kiev'&&c[0]==='+380')})[0]; if(g)code.value=g[0];
+
+  var msgr='Дзвінок';
+  $('#msgr').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;$$('#msgr button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');msgr=b.dataset.v});
+
+  /* ---------- Календар ---------- */
+  function setCal(iso,t){
+    var y=+iso.slice(0,4),mo=+iso.slice(5,7),dd=+iso.slice(8,10),h=+t.split(':')[0],mi=+t.split(':')[1];
+    var guess=Date.UTC(y,mo-1,dd,h,mi), p=partsIn(C.BOOK_TZ,new Date(guess));
+    var off=Date.UTC(+p.year,+p.month-1,+p.day,+p.hour%24,+p.minute)-guess, start=new Date(guess-off), end=new Date(start.getTime()+60*60000);
+    var f=function(x){return x.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'')};
+    var title='Розбір TikTok з '+C.AUTHOR_NAME, det='Особистий розбір твого TikTok · '+C.CALL_FORMAT+'. Посилання на дзвінок надішлю в месенджер.';
+    var apple=/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent);
+    $('#tCal').onclick=function(){
+      px('AddToCalendar');
+      if(apple){
+        var ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//quiz//UA','BEGIN:VEVENT','UID:'+eventId+'@quiz','DTSTAMP:'+f(new Date()),'DTSTART:'+f(start),'DTEND:'+f(end),'SUMMARY:'+title,'DESCRIPTION:'+det,'BEGIN:VALARM','TRIGGER:-PT1H','ACTION:DISPLAY','DESCRIPTION:'+title,'END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+        var a=document.createElement('a'); a.href='data:text/calendar;charset=utf-8,'+encodeURIComponent(ics); a.download='rozbir-tiktok.ics'; document.body.appendChild(a); a.click(); a.remove();
+      } else {
+        window.open('https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(title)+'&dates='+f(start)+'/'+f(end)+'&details='+encodeURIComponent(det),'_blank');
+      }
+    };
+  }
+
+
+  /* ---------- Месенджери (копія 22.10) ---------- */
+  var PH='48735184537', TGU='vmendaliuk', sentClick={};
+  function msgText(){
+    var n=NICHE[A.niche]||NICHE.unsure, s=STAGE[A.stage]||STAGE.first;
+    return 'Добрий день, Віталію! Хочу на безкоштовний розбір курсу під ключ. Коли зручно?\n('+n.l+' · '+s.l+')';
+  }
+  function setLinks(){ if(!$('.mbtn.wa'))return;
+    var t=encodeURIComponent(msgText());
+    $('.mbtn.wa').href='https://wa.me/'+PH+'?text='+t;
+    $('.mbtn.tg').href='https://t.me/'+TGU+'?text='+t;
+    
+  }
+  setLinks();
+  $$('.mbtn').forEach(function(a){
+    a.addEventListener('click',function(){
+      setLinks();
+      var m=a.dataset.m, txt=msgText();
+      try{navigator.clipboard&&navigator.clipboard.writeText(txt).catch(function(){})}catch(e){}
+      if(sentClick[m])return; sentClick[m]=1;
+      px('Contact',{method:m,niche:A.niche,stage:A.stage,pay:A.pay},true);
+      try{
+        var ck=function(n){var x=document.cookie.match('(?:^|; )'+n+'=([^;]*)');return x?x[1]:''};
+        var fbc=ck('_fbc')||(utm.fbclid?'fb.1.'+Date.now()+'.'+utm.fbclid:'');
+        var body=JSON.stringify({type:'click',messenger:m,niche:A.niche,stage:A.stage,pay:A.pay,utm:utm,eventId:eventId,fbp:ck('_fbp'),fbc:fbc,page:location.href,userTZ:userTZ});
+        fetch(C.LEAD_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:body,keepalive:true}).catch(function(){});
+      }catch(e){}
+    });
+  });
+  /* ---------- Відправка ---------- */
+  var sending=false;
+  $('#form').addEventListener('submit',function(e){
+    e.preventDefault(); if(sending)return;
+    var name=$('#name').value.trim(), phone=$('#phone').value.replace(/\D/g,''), ok=true;
+    [['#name',name.length>=2],['#phone',phone.length>=6&&phone.length<=14]].forEach(function(x){$(x[0]).classList.toggle('err',!x[1]);if(!x[1])ok=false});
+    if(!ok){$('#formMsg').textContent='Заповни, будь ласка, виділені поля';return}
+    if($('#hp').value)return;
+    $('#formMsg').textContent=''; sending=true; var btn=$('#submit'); btn.disabled=true; btn.firstChild.textContent='Бронюю… ';
+    var d=daySel.value!==''?days[+daySel.value]:null, t=timeSel.value;
+    var ck=function(n){var m=document.cookie.match('(?:^|; )'+n+'=([^;]*)');return m?m[1]:''};
+    var fbc=ck('_fbc')||(utm.fbclid?'fb.1.'+Date.now()+'.'+utm.fbclid:'');
+    var payload={fbp:ck('_fbp'),fbc:fbc,name:name,phone:code.value+phone,messenger:msgr,day:d?d.label:'',date:d?d.iso:'',time:t,tz:C.BOOK_TZ,userTZ:userTZ,niche:A.niche,stage:A.stage,pay:A.pay,utm:utm,eventId:eventId,page:location.href};
+    fetch(C.LEAD_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),keepalive:true})
+      .then(function(r){if(!r.ok)throw 0;
+        try{sessionStorage.setItem('q_lead',JSON.stringify({name:name,ph:(code.value+phone).replace(/\D/g,''),eventId:eventId,niche:A.niche,stage:A.stage,pay:A.pay,when:(d?d.label:'')+(t?' '+t:'')}))}catch(_){} location.href='thanks.html';
+      })
+      .catch(function(){sending=false;btn.disabled=false;btn.firstChild.textContent='Отримати свій план ';$('#formMsg').textContent='Не вдалося відправити. Перевір інтернет і спробуй ще раз.'});
+  });
+})();
+</script>
+</body>
+</html>
