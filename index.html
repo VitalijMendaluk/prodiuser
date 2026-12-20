@@ -7,12 +7,11 @@
 <title>Твій онлайн-курс під ключ за 30 днів</title>
 <meta name="description" content="3 питання за 30 секунд: як створити свій онлайн-курс під ключ і продавати його.">
 <meta property="og:title" content="Твій онлайн-курс під ключ за 30 днів">
-<meta property="og:description" content="Дай відповідь на 3 питання і отримай шаблон структури курсу в подарунок.">
+<meta property="og:description" content="Дай відповідь на 3 питання і отримай готову програму курсу під свою нішу в подарунок.">
 <meta property="og:image" content="photo/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-<script src="config.js"></script>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&display=optional&subset=cyrillic" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&display=optional&subset=cyrillic"></noscript>
 <style>
 :root{
   --bg:#F7F5FF; --card:#FFFFFF; --ink:#14122B; --ink2:#4E4B66; --mute:#8D8AA6;
@@ -174,7 +173,7 @@ h2{font-size:1.62rem;line-height:1.1;letter-spacing:-.03em;font-weight:800}
 .ring .ava{width:2.85rem;height:2.85rem;border:2px solid #fff;box-shadow:none;display:block}
 .hook{margin-top:.75rem;display:inline-block;align-self:flex-start;background:var(--ink);color:#fff;font-size:.82rem;font-weight:700;padding:.4rem .7rem;border-radius:10px;line-height:1.25}
 .hook b{color:#FFD86B}
-#s-hero h1{margin-top:.65rem}
+#s-hero h1{margin-top:.65rem;font-size:1.6rem;line-height:1.1}
 .sub2{margin-top:.4rem;font-size:.92rem;font-weight:600;color:var(--ink2)}
 .sub2 b{color:var(--ink)}
 .evenif{list-style:none;margin-top:.35rem;display:flex;flex-direction:column;gap:.22rem}
@@ -228,12 +227,12 @@ h2{font-size:1.62rem;line-height:1.1;letter-spacing:-.03em;font-weight:800}
 /* перший екран: рівномірно по висоті + крупніше на високих телефонах */
 #s-hero .grow.mid{justify-content:space-evenly}
 @media (min-height:740px){
-  #s-hero h1{font-size:2.55rem}
+  #s-hero h1{font-size:1.8rem}
   #s-hero .sub2{font-size:1.02rem}
   #s-hero .evenif li{font-size:.98rem}
   #s-hero .evenif{gap:.4rem;margin-top:.55rem}
   #s-hero .pain{font-size:.98rem;padding:.75rem .9rem}
-  #s-hero .gift{font-size:.92rem;padding:.75rem .9rem}
+  #s-hero .gift{font-size:.9rem;padding:.55rem .9rem}
   #s-hero .gift .gt{font-size:.98rem}
 }
 @media (max-height:600px){.hide-sm{display:none!important}}
@@ -253,6 +252,12 @@ h2{font-size:1.62rem;line-height:1.1;letter-spacing:-.03em;font-weight:800}
 .btop{margin-top:.9rem}
 .btop .frev .proofh{justify-content:flex-start}
 .bfoot{padding-top:.5rem}
+#s-hero .bottom .cta{font-size:.98rem;white-space:nowrap;padding-left:.8rem;padding-right:.8rem}
+#submit{font-size:.98rem;white-space:nowrap;padding-left:.8rem;padding-right:.8rem}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.cta.shine::after{will-change:transform}
+.bans{margin-top:.55rem;display:inline-block;background:var(--brandSoft);color:var(--brandInk);border-radius:12px;padding:.45rem .7rem;font-size:.84rem;font-weight:700;line-height:1.35}
+.bans:empty{display:none}
 </style>
 </head>
 <body>
@@ -261,29 +266,30 @@ h2{font-size:1.62rem;line-height:1.1;letter-spacing:-.03em;font-weight:800}
   <!-- ===================== 0. ПЕРШИЙ ЕКРАН ===================== -->
   <section class="screen on" id="s-hero">
     <div class="hbar">
-      <div class="who"><span class="ring"><img class="ava" id="ava" alt=""></span><div><b id="aName"></b><span id="aBadge"></span></div></div>
+      <div class="who"><span class="ring"><img class="ava" id="ava" alt="" width="54" height="54" src="photo/avatar.jpg" fetchpriority="high"></span><div><b id="aName"></b><span id="aBadge"></span></div></div>
       <div class="stat"><div><b id="stS"></b><span>учнів</span></div><div><b id="stC"></b><span>за 5 міс</span></div></div>
     </div>
     <div class="grow mid">
-      <div class="pain top"><span class="i">💸</span><span>Знання є, а грошей з них <s>поки немає</s>? Перетвори їх на <em>курс, який продає.</em></span></div>
 <div class="hblock">
-      <h1>Заробляй на своїх знаннях: <span class="hl">курс під ключ</span> <span class="mark">за&nbsp;30&nbsp;днів</span></h1>
-      <p class="sub2">Створю курс і систему продажів. Твоя ціль — $5&nbsp;000 на місяць? <b>(Це всього 17&nbsp;учнів по&nbsp;$300 — легко!)</b></p>
+      <h1>Як <span class="mark">за&nbsp;30&nbsp;днів</span> створити <span class="hl">власний онлайн‑курс</span> і почати його продавати?</h1>
+      <p class="sub2"><b>Ти записуєш уроки, решту <u style="text-decoration-thickness:2px;text-underline-offset:3px">роблю я</u>:</b> програма, платформа, сайт, реклама і продажі.</p>
+      <p class="evtitle" style="margin-top:.55rem;font-weight:800;font-size:.95rem">Навіть якщо:</p>
       <ul class="evenif">
         <li><i>✓</i><span><b>Не знаєш, з чого почати?</b> Дам покроковий план</span></li>
         <li><i>✓</i><span><b>Немає підписників?</b> Учні прийдуть з реклами</span></li>
-        <li><i>✓</i><span><b>Боїшся продавати?</b> Навчу продавати дорого і проведу до перших оплат</span></li>
+        <li><i>✓</i><span><b>Боїшся продавати?</b> Навчу продавати <u style="text-decoration-thickness:2px;text-underline-offset:3px">дорого</u> і проведу до перших оплат</span></li>
       </ul>
-      <div class="hav"><span>Мій курс купили <b>понад 100 людей — $21&nbsp;000+ чистими за останні 5 місяців</b>. Покажу, як саме</span></div>
+      <div class="hav"><span>Мій курс уже купили <b>понад 100 людей — <u style="text-decoration-thickness:2px;text-underline-offset:3px">$21&nbsp;000+ чистими</u> за останні 5 місяців</b>. Покажу, як саме</span></div>
       </div>
       <div class="gift">
         <span class="i">🎁</span>
-        <span><span class="gt">Подарунок:</span>шаблон курсу <span class="plus">+</span> калькулятор доходу з курсу</span>
+        <span><span class="gt">Твої подарунки:</span><span style="display:block">✓ Готова програма курсу під твою нішу</span><span style="display:block">✓ Калькулятор <u style="text-decoration-thickness:2px;text-underline-offset:3px">реального</u> доходу з курсу</span></span>
       </div>
     </div>
     <div class="bottom">
-      <button class="cta shine" data-go="q1" data-ev="QuizStart">Отримати свій план <span class="arr">→</span></button>
-      <div class="under"><span>⏱ 30 секунд</span><span>3 питання</span><span>🎁 подарунок</span></div>
+      <div class="scarce" style="text-align:center;font-size:.86rem;font-weight:700;color:var(--hot);margin-bottom:.5rem">🔥 Залишилось лише 3 місця</div>
+      <button class="cta shine" data-go="q1" data-ev="QuizStart">Отримати безкоштовну діагностику <span class="arr">→</span></button>
+      <div class="under"><span>⏱ 30 секунд</span><span>3 питання</span><span>🎁 2 подарунки</span></div>
     </div>
   </section>
 
@@ -292,14 +298,15 @@ h2{font-size:1.62rem;line-height:1.1;letter-spacing:-.03em;font-weight:800}
     <div class="top"><button class="back" data-back>← Назад</button><span class="step">1 / 3 · 🎁</span></div>
     <div class="bar"><i style="width:33%"></i></div>
     <h2>За що тобі вже платять гроші?</h2>
-    <p class="sub">Обери свою сферу — під неї складу план курсу</p>
+    <p class="sub">Обери свою сферу — під неї створимо готову програму курсу</p>
     <div class="opts" data-q="niche">
-      <button class="opt" data-v="expert"><span class="e">🧠</span><span class="t">Коуч / психолог / консультант</span><span class="rd"></span></button>
-      <button class="opt" data-v="beauty"><span class="e">💅</span><span class="t">Краса / здоров'я / нутриціологія</span><span class="rd"></span></button>
-      <button class="opt" data-v="teach"><span class="e">🎓</span><span class="t">Викладач / мови / навчання</span><span class="rd"></span></button>
+      <button class="opt" data-v="expert"><span class="e">🧠</span><span class="t">Психолог / коуч / консультант</span><span class="rd"></span></button>
+      <button class="opt" data-v="health"><span class="e">🥗</span><span class="t">Нутриціолог / фітнес / здоров'я</span><span class="rd"></span></button>
+      <button class="opt" data-v="beauty"><span class="e">💅</span><span class="t">Б'юті-майстер / стиліст</span><span class="rd"></span></button>
+      <button class="opt" data-v="teach"><span class="e">🎓</span><span class="t">Викладач / мови / репетитор</span><span class="rd"></span></button>
+      <button class="opt" data-v="esoteric"><span class="e">🔮</span><span class="t">Таро / астрологія / езотерика</span><span class="rd"></span></button>
       <button class="opt" data-v="business"><span class="e">💼</span><span class="t">Бізнес / маркетинг / фінанси</span><span class="rd"></span></button>
-      <button class="opt" data-v="craft"><span class="e">🎨</span><span class="t">Творчість / рукоділля / кулінарія</span><span class="rd"></span></button>
-      <button class="opt" data-v="unsure"><span class="e">🌱</span><span class="t">Інше</span><span class="rd"></span></button>
+      <button class="opt" data-v="unsure"><span class="e">🎨</span><span class="t">Інша експертиза</span><span class="rd"></span></button>
     </div>
     <div class="qproof hide-sm"><span class="stars">★★★★★</span> <span class="qp"></span></div>
   </section>
@@ -316,22 +323,22 @@ h2{font-size:1.62rem;line-height:1.1;letter-spacing:-.03em;font-weight:800}
       <button class="opt" data-v="income"><span class="e">💰</span><span class="t">Дохід від $5 000 на місяць</span><span class="rd"></span></button>
       <button class="opt" data-v="self"><span class="e">🕊</span><span class="t">Працювати на себе, а не «на заробітках»</span><span class="rd"></span></button>
     </div>
-    <div class="qproof hide-sm"><span class="stars">★★★★★</span> <span class="qp"></span></div>
+    <div class="qproof hide-sm">📈 <span>Мій курс продається вже 5 місяців поспіль</span></div>
   </section>
 
   <!-- ===================== 3. ГОТОВНІСТЬ (фільтр) ===================== -->
   <section class="screen" id="s-q3">
     <div class="top"><button class="back" data-back>← Назад</button><span class="step">3 / 3 · 🎁</span></div>
     <div class="bar"><i style="width:92%"></i></div>
-    <p class="aff">🎁 Подарунок уже твій. Останнє питання</p>
-    <h2 id="q3h">Готова/ий вкласти в себе, щоб отримати результат швидше?</h2>
-    <p class="why">💡 Самому — пів року на курс, сайт і рекламу. Зі мною — готовий курс і система продажів уже за 30 днів.</p>
+    <p class="aff">🎁 Останнє питання — і подарунок твій</p>
+    <h2 id="q3h">Як ти хочеш запустити свій курс?</h2>
+    <p class="why" id="q3why">💡 Самому — це пів року на курс, сайт і рекламу. Під ключ — готовий курс і система продажів за 30 днів.</p>
     <div class="opts" data-q="pay">
-      <button class="opt" data-v="mentor"><span class="e">🚀</span><span class="t">Так, якщо бачу чіткий план дій</span><span class="rd"></span></button>
-      <button class="opt" data-v="parts"><span class="e">💳</span><span class="t">Так, якщо є оплата частинами</span><span class="rd"></span></button>
-      <button class="opt" data-v="free"><span class="e">🤔</span><span class="t">Поки ні</span><span class="rd"></span></button>
+      <button class="opt" data-v="mentor"><span class="e">🚀</span><span class="t">Під ключ — я записую уроки, техніку роблять за мене і навчають продавати</span><span class="rd"></span></button>
+      <button class="opt" data-v="parts"><span class="e">💳</span><span class="t">Під ключ, якщо є оплата частинами</span><span class="rd"></span></button>
+      <button class="opt" data-v="free"><span class="e">📚</span><span class="t">Сам/а — поки шукаю безкоштовні матеріали</span><span class="rd"></span></button>
     </div>
-    <div class="qproof hide-sm"><span class="stars">★★★★★</span> <span class="qp"></span></div>
+    <div class="qproof hide-sm" style="color:var(--hot);font-weight:700">🔥 <span>Залишилось лише 3 місця</span></div>
   </section>
 
   <!-- ===================== 3.5 АНАЛІЗ ===================== -->
@@ -349,15 +356,13 @@ h2{font-size:1.62rem;line-height:1.1;letter-spacing:-.03em;font-weight:800}
   <section class="screen" id="s-book">
     <div class="top"><button class="back" data-back>← Назад</button><span class="okpill">✓ Ти підходиш</span></div>
     <div style="display:none"><div id="diag"></div><span id="meetLine"></span></div>
-    <h2>✅ Твій план запуску готовий</h2>
-    <p class="sub" id="bSub">Залиш номер — надішлю план і домовимось про <b>безкоштовний</b> розбір твого курсу.</p>
-    <div class="btop"><div class="getl"><b>Що ти отримаєш під ключ:</b><ul>
-      <li>✓ Разом складемо <b>твій курс</b>: уроки, ціну і бонуси — щоб купували</li>
-      <li>✓ Сам налаштую платформу і базу учнів — тобі тільки знімати</li>
-      <li>✓ Зроблю <b>твій сайт і квіз</b>, з якого йдуть заявки</li>
-      <li>✓ Налаштую рекламу і дам план продажу на 30 днів</li>
-      <li>✓ <b>Навчу продавати</b> і проведу за руку до перших оплат</li>
-      <li>🎁 <b>Бонус:</b> мої курси з TikTok і реклами — сам приводитимеш учнів на свій курс</li></ul></div>
+    <p class="bans" id="bAns"></p>
+    <h2>Залишилось записатися на діагностику</h2>
+    <p class="sub" id="bSub">🎁 На ній отримаєш <b>програму курсу під твою нішу</b> і <b>калькулятор доходу</b></p>
+    <div class="btop"><div class="getl"><b>Що ти забереш з безкоштовної діагностики:</b><ul>
+      <li>✓ Тему курсу, яку у твоїй ніші купуватимуть, і за якою ціною</li>
+      <li id="bGoal">✓ Скільки учнів потрібно для твоєї мети</li>
+      <li>✓ Покроковий план запуску твого курсу на 30 днів</li></ul></div>
       <div style="display:none"><span id="proofH"></span><div id="revs"></div></div></div>
     <form class="f" id="form" novalidate autocomplete="on">
       <input class="inp" id="name" placeholder="Твоє ім'я" autocomplete="given-name" maxlength="40">
@@ -375,7 +380,8 @@ h2{font-size:1.62rem;line-height:1.1;letter-spacing:-.03em;font-weight:800}
       </div>
       <input class="hp" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="msg" id="formMsg"></div>
-      <button class="cta shine" id="submit" type="submit">Отримати свій план <span class="arr">→</span></button>
+      <div class="scarce" style="text-align:center;font-size:.86rem;font-weight:700;color:var(--hot);margin:.2rem 0 .45rem">🔥 Залишилось лише 3 місця</div>
+      <button class="cta shine" id="submit" type="submit">Записатися на діагностику <span class="arr">→</span></button>
     </form>
     <div class="bfoot">
       <div class="under"><span>🔒 Без спаму і без тиску</span></div>
@@ -388,12 +394,7 @@ h2{font-size:1.62rem;line-height:1.1;letter-spacing:-.03em;font-weight:800}
       <div class="big hide-sm">🎉</div>
       <h2 style="text-align:center;margin-top:.5rem"><span id="tName"></span>, місце за тобою!</h2>
       <div class="when"><b id="tWhen"></b><span id="tVia"></span></div>
-      <ol class="next">
-        <li><i>1</i><span>Протягом <b id="tReply"></b> напишу тобі в <b id="tMsgr"></b></span></li>
-        <li><i>2</i><span>Відповідай і обери <b>зручний для тебе час</b></span></li>
-        <li><i>3</i><span>Надішлю посилання — підключишся <b>одним натиском</b></span></li>
-      </ol>
-      <div class="homework"><b>✍️ Щоб розбір дав максимум</b>запиши одним реченням: чого ти навчаєш і скільки людей уже пройшли через тебе.</div>
+      <p class="sub" style="text-align:center;margin-top:1rem">Скоро напишу або зателефоную, щоб узгодити час. На діагностиці отримаєш 🎁 <b>програму курсу під свою нішу</b> і <b>калькулятор доходу</b>.</p>
     </div>
     <div class="bottom"><button class="cta" id="tCal" type="button" style="display:none">📅 Додати в календар</button></div>
   </section>
@@ -401,21 +402,18 @@ h2{font-size:1.62rem;line-height:1.1;letter-spacing:-.03em;font-weight:800}
   <!-- ===================== 7. БЕЗКОШТОВНИЙ ШЛЯХ ===================== -->
   <section class="screen" id="s-free">
     <div class="top"><button class="back" data-back>← Назад</button><span></span></div>
-    <div class="grow mid">
-      <div class="big">🎁</div>
-      <h2 style="text-align:center;margin-top:.6rem">Твій подарунок уже чекає</h2>
-      <p class="sub" style="text-align:center">Почни сьогодні — поки є натхнення.</p>
-      <div class="diag" style="margin-top:1rem">📌 Напиши мені в Telegram слово «КУРС» <b id="fName"></b> — і я надішлю шаблон структури курсу.</div>
-      <div class="diag" style="margin-top:.5rem;font-size:.82rem;color:var(--ink2)">Особисті розбори — для тих, хто готовий запускати курс зі мною.</div>
-    </div>
-    <div class="bottom">
-      <a class="cta" id="fScripts" target="_blank" rel="noopener">📥 Отримати шаблон у Telegram</a>
+    <div class="grow mid" style="text-align:center">
+      <div class="big">🙏</div>
+      <h2 style="text-align:center;margin-top:.6rem">Дякую за чесність!</h2>
+      <p class="sub" style="text-align:center;margin-top:.7rem">Як показує практика, без інвестиції часу й грошей запустити курс, який продається, дуже важко.</p>
+      <p class="sub" style="text-align:center;margin-top:.7rem"><b>Коли будеш готова/ий запускати свій курс — повертайся, я допоможу.</b></p>
     </div>
   </section>
 </div>
 
 <div class="modal" id="modal"><button class="x" id="mx" aria-label="Закрити">×</button><video id="mv" controls playsinline preload="none"></video></div>
 
+<script src="config.js"></script>
 <script>
 (function(){
   var C=window.CONFIG, $=function(s){return document.querySelector(s)}, $$=function(s){return [].slice.call(document.querySelectorAll(s))};
@@ -423,7 +421,7 @@ h2{font-size:1.62rem;line-height:1.1;letter-spacing:-.03em;font-weight:800}
   var eventId='q'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 
   /* ---------- Meta Pixel ---------- */
-  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];var go=function(){if(!t.parentNode)s.parentNode.insertBefore(t,s)};if(b.readyState==='complete')go();else{f.addEventListener('load',go);setTimeout(go,2500)}}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
   var PXON=/^\d{10,20}$/.test(String(C.PIXEL_ID||'')); if(PXON){fbq('set','autoConfig',false,C.PIXEL_ID); fbq('init',C.PIXEL_ID,window.__AM||{}); fbq('track','PageView');}
   function px(n,d,std){if(!PXON)return;try{std?fbq('track',n,d||{},{eventID:eventId+'_'+n}):fbq('trackCustom',n,d||{})}catch(e){}}
 
@@ -456,12 +454,14 @@ h2{font-size:1.62rem;line-height:1.1;letter-spacing:-.03em;font-weight:800}
 
   /* ---------- Персоналізація ---------- */
   var NICHE={
-    expert:{n:'Коучі і психологи',l:'Коуч / психолог',a:''},
-    beauty:{n:'Краса і здоров\'я',l:'Краса / здоров\'я',a:''},
-    teach:{n:'Викладачі',l:'Навчання',a:''},
-    business:{n:'Бізнес і фінанси',l:'Бізнес / фінанси',a:''},
-    craft:{n:'Творчість',l:'Творчість / кулінарія',a:''},
-    unsure:{n:'Експерт',l:'Інше',a:''}
+    expert:{n:'Коучі і психологи',l:'Психолог / коуч',a:'✓ Твої клієнти вже платять тобі за години. Курс дасть їм твій метод, а тобі — дохід без нових годин'},
+    health:{n:'Нутриціологія і здоров\'я',l:'Нутриціолог / фітнес',a:'✓ Харчування і здоров\'я люди хочуть освоїти самі. Твій курс стане для них покроковою системою'},
+    beauty:{n:'Б\'юті і стиль',l:'Б\'юті-майстер / стиліст',a:'✓ Майстра, який навчає інших, цінують більше. Курс зробить тебе автором методики, а не одним із сотні'},
+    teach:{n:'Викладачі',l:'Викладач / репетитор',a:'✓ Ти вже вмієш пояснювати — це головне. Курс дасть змогу вчити десятки людей одночасно'},
+    esoteric:{n:'Таро і астрологія',l:'Таро / астрологія',a:'✓ Таро й астрологію багато хто хоче освоїти сам. Курс перетворить твої розбори на систему навчання'},
+    business:{n:'Бізнес і фінанси',l:'Бізнес / фінанси',a:'✓ За бізнес-знання платять заради результату. Курс із практичними кроками — саме те, що купують'},
+    craft:{n:'Творчість',l:'Творчість / кулінарія',a:'✓ Будь-яку експертизу, за яку платять, можна запакувати в курс. Разом знайдемо формат саме для тебе'},
+    unsure:{n:'Експерт',l:'Інша експертиза',a:'✓ Будь-яку експертизу, за яку платять, можна запакувати в курс. Разом знайдемо формат саме для тебе'}
   };
   var STAGE={
     first1000:{l:'Перші $1 000',g:'заробити перші $1 000 на курсі',d:''},
@@ -477,11 +477,11 @@ h2{font-size:1.62rem;line-height:1.1;letter-spacing:-.03em;font-weight:800}
       box.querySelectorAll('.opt').forEach(function(o){o.classList.remove('sel')}); b.classList.add('sel');
       var q=box.dataset.q; A[q]=b.dataset.v;
       setTimeout(function(){
-        if(q==='niche'){px('QuizQ1',{niche:A.niche}); var nn=NICHE[A.niche]||NICHE.unsure; $('#aff1').textContent='✓ Чудово! Підберу формат курсу саме для твоєї ніші'; show('q2')}
-        else if(q==='stage'){px('QuizQ2',{niche:A.niche,stage:A.stage}); var gg=STAGE[A.stage]||STAGE.first; $('#q3h').textContent='Готова/ий вкласти в себе, щоб '+gg.g+' швидше?'; show('q3')}
-        else if(A.pay==='free'){px('QuizFree',{niche:A.niche,stage:A.stage}); $('#fScripts').href=C.TG_FREE; $('#fName').textContent='«'+C.TG_FREE_NAME+'»'; show('free')}
+        if(q==='niche'){px('QuizQ1',{niche:A.niche}); var nn=NICHE[A.niche]||NICHE.unsure; $('#aff1').textContent=nn.a; show('q2')}
+        else if(q==='stage'){px('QuizQ2',{niche:A.niche,stage:A.stage}); var gg=STAGE[A.stage]||STAGE.first; $('#q3why').textContent='💡 Щоб '+gg.g+' самому — це пів року на курс, сайт і рекламу. Під ключ — готовий курс і система продажів за 30 днів.'; show('q3')}
+        else if(A.pay==='free'){px('QuizFree',{niche:A.niche,stage:A.stage}); show('free')}
         else{px('QuizQualified',{niche:A.niche,stage:A.stage,pay:A.pay}); analyse()}
-      },230);
+      },120);
     });
   });
 
@@ -490,9 +490,13 @@ h2{font-size:1.62rem;line-height:1.1;letter-spacing:-.03em;font-weight:800}
     $('#diag').innerHTML='<span class="k">Твій діагноз · '+n.n+'</span>'+s.d;
     var items=['Ніша: '+n.l,'Мета: '+s.l,'Шукаю вільне місце на розбір'];
     $('#checks').innerHTML=items.map(function(t){return '<li><i>✓</i>'+t+'</li>'}).join('');
-    $$('.screen').forEach(function(x){x.classList.remove('on')}); $('#s-wait').classList.add('on');
-    var li=$$('#checks li'); li.forEach(function(el,k){setTimeout(function(){el.classList.add('on')},350+k*450)});
-    setTimeout(function(){px('BookOpen');setLinks();show('book')},1900);
+    $$('#checks li').forEach(function(el){el.classList.add('on')});
+    try{var ne=(document.querySelector('[data-q=niche] .opt.sel .e')||{}).textContent||'🎓';
+      var PAY={mentor:'під ключ',parts:'під ключ, частинами'};
+      if(s&&s.g&&s.l!=='—')$('#bGoal').innerHTML='✓ Скільки учнів потрібно, щоб <b>'+s.g.replace(/(\$\d+) (\d{3})/g,'$1\u00a0$2')+'</b>';
+      $('#bAns').textContent=ne+' '+n.l+'  ·  🎯 '+s.l+'  ·  🚀 '+(PAY[A.pay]||'під ключ');}catch(_){}
+    px('BookOpen');setLinks();show('book');
+    try{var pf=document.createElement('link');pf.rel='prefetch';pf.href='thanks.html';document.head.appendChild(pf)}catch(_){}
   }
 
   /* ---------- Відео ---------- */
@@ -595,7 +599,7 @@ h2{font-size:1.62rem;line-height:1.1;letter-spacing:-.03em;font-weight:800}
       .then(function(r){if(!r.ok)throw 0;
         try{sessionStorage.setItem('q_lead',JSON.stringify({name:name,ph:(code.value+phone).replace(/\D/g,''),eventId:eventId,niche:A.niche,stage:A.stage,pay:A.pay,when:(d?d.label:'')+(t?' '+t:'')}))}catch(_){} location.href='thanks.html';
       })
-      .catch(function(){sending=false;btn.disabled=false;btn.firstChild.textContent='Отримати свій план ';$('#formMsg').textContent='Не вдалося відправити. Перевір інтернет і спробуй ще раз.'});
+      .catch(function(){sending=false;btn.disabled=false;btn.firstChild.textContent='Записатися на діагностику ';$('#formMsg').textContent='Не вдалося відправити. Перевір інтернет і спробуй ще раз.'});
   });
 })();
 </script>
