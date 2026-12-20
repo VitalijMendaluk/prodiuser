@@ -258,6 +258,9 @@ h2{font-size:1.62rem;line-height:1.1;letter-spacing:-.03em;font-weight:800}
 .cta.shine::after{will-change:transform}
 .bans{margin-top:.55rem;display:inline-block;background:var(--brandSoft);color:var(--brandInk);border-radius:12px;padding:.45rem .7rem;font-size:.84rem;font-weight:700;line-height:1.35}
 .bans:empty{display:none}
+#s-hero .sub2{margin-top:1rem}
+#s-hero .evtitle{margin-top:.8rem!important}
+#s-q3 .why{margin-top:.9rem}
 </style>
 </head>
 <body>
@@ -332,7 +335,7 @@ h2{font-size:1.62rem;line-height:1.1;letter-spacing:-.03em;font-weight:800}
     <div class="bar"><i style="width:92%"></i></div>
     <p class="aff">🎁 Останнє питання — і подарунок твій</p>
     <h2 id="q3h">Як ти хочеш запустити свій курс?</h2>
-    <p class="why" id="q3why">💡 Самому — це пів року на курс, сайт і рекламу. Під ключ — готовий курс і система продажів за 30 днів.</p>
+    <p class="why" id="q3why">💡 <b>Самому</b> — пів року на курс, сайт і рекламу.<br>🚀 <b>Зі мною</b> — готовий курс і система продажів за 30 днів.</p>
     <div class="opts" data-q="pay">
       <button class="opt" data-v="mentor"><span class="e">🚀</span><span class="t">Під ключ — я записую уроки, техніку роблять за мене і навчають продавати</span><span class="rd"></span></button>
       <button class="opt" data-v="parts"><span class="e">💳</span><span class="t">Під ключ, якщо є оплата частинами</span><span class="rd"></span></button>
@@ -478,7 +481,7 @@ h2{font-size:1.62rem;line-height:1.1;letter-spacing:-.03em;font-weight:800}
       var q=box.dataset.q; A[q]=b.dataset.v;
       setTimeout(function(){
         if(q==='niche'){px('QuizQ1',{niche:A.niche}); var nn=NICHE[A.niche]||NICHE.unsure; $('#aff1').textContent=nn.a; show('q2')}
-        else if(q==='stage'){px('QuizQ2',{niche:A.niche,stage:A.stage}); var gg=STAGE[A.stage]||STAGE.first; $('#q3why').textContent='💡 Щоб '+gg.g+' самому — це пів року на курс, сайт і рекламу. Під ключ — готовий курс і система продажів за 30 днів.'; show('q3')}
+        else if(q==='stage'){px('QuizQ2',{niche:A.niche,stage:A.stage}); var gg=STAGE[A.stage]||STAGE.first; $('#q3why').innerHTML='<b>Щоб '+gg.g.replace(/(\$\d+) (\d{3})/g,'$1\u00a0$2')+':</b><br>💡 <b>Самому</b> — пів року на курс, сайт і рекламу.<br>🚀 <b>Зі мною</b> — готовий курс і система продажів за 30 днів.'; show('q3')}
         else if(A.pay==='free'){px('QuizFree',{niche:A.niche,stage:A.stage}); show('free')}
         else{px('QuizQualified',{niche:A.niche,stage:A.stage,pay:A.pay}); analyse()}
       },120);
