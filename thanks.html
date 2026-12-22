@@ -328,12 +328,14 @@ window.__AM=QL?{ph:QL.ph,fn:String(QL.name||'').split(' ')[0].toLowerCase()}:{};
     <div class="top"><button class="back" data-back>← Назад</button><span class="step">2 / 3 · 🎁</span></div>
     <div class="bar"><i style="width:66%"></i></div>
     <p class="aff" id="aff1"></p>
-    <h2>Скільки ти хочеш заробляти на своїх знаннях?</h2>
-    <p class="sub">Обери свою мету — під неї складу план</p>
+    <h2>Що зараз найбільше заважає запустити курс?</h2>
+    <p class="sub">Обери головне — з цього почнемо твій план</p>
     <div class="opts" data-q="stage">
-      <button class="opt" data-v="first1000"><span class="e">💵</span><span class="t">Перші $1 000 з продажу курсу</span><span class="rd"></span></button>
-      <button class="opt" data-v="income"><span class="e">💰</span><span class="t">Дохід від $5 000 на місяць</span><span class="rd"></span></button>
-      <button class="opt" data-v="self"><span class="e">🕊</span><span class="t">Працювати на себе, а не «на заробітках»</span><span class="rd"></span></button>
+      <button class="opt" data-v="start"><span class="e">🤔</span><span class="t">Не знаю, з чого почати</span><span class="rd"></span></button>
+      <button class="opt" data-v="subs"><span class="e">👥</span><span class="t">Немає підписників</span><span class="rd"></span></button>
+      <button class="opt" data-v="sell"><span class="e">💬</span><span class="t">Боюсь продавати й називати ціну</span><span class="rd"></span></button>
+      <button class="opt" data-v="tech"><span class="e">🎬</span><span class="t">Немає часу на монтаж і техніку</span><span class="rd"></span></button>
+      <button class="opt" data-v="doubt"><span class="e">🤷</span><span class="t">Не впевнений/а, що мій курс куплять</span><span class="rd"></span></button>
     </div>
     <div class="qproof hide-sm">📈 <span>Мій курс продається вже 5 місяців поспіль</span></div>
   </section>
@@ -342,7 +344,7 @@ window.__AM=QL?{ph:QL.ph,fn:String(QL.name||'').split(' ')[0].toLowerCase()}:{};
   <section class="screen" id="s-q3">
     <div class="top"><button class="back" data-back>← Назад</button><span class="step">3 / 3 · 🎁</span></div>
     <div class="bar"><i style="width:92%"></i></div>
-    <p class="aff">🎁 Останнє питання — і подарунок твій</p>
+    <p class="aff" id="q3badge">🎁 Останнє питання — і подарунок твій</p>
     <h2 id="q3h">Як ти хочеш запустити свій курс?</h2>
     <p class="why" id="q3why">💡 <b>Самому</b> — пів року на курс, сайт і рекламу.<br>🚀 <b>Зі мною</b> — готовий курс і система продажів за 30 днів.</p>
     <div class="opts" data-q="pay">
@@ -481,10 +483,12 @@ window.__AM=QL?{ph:QL.ph,fn:String(QL.name||'').split(' ')[0].toLowerCase()}:{};
     unsure:{n:'Експерт',l:'Інша експертиза',a:'✓ Будь-яку експертизу, за яку платять, можна запакувати в курс. Разом знайдемо формат саме для тебе'}
   };
   var STAGE={
-    first1000:{l:'Перші $1 000',g:'заробити перші $1 000 на курсі',d:''},
-    income:{l:'Дохід від $5 000',g:'вийти на $5 000 на місяць',d:''},
-    self:{l:'Працювати на себе',g:'почати працювати на себе',d:''},
-        first:{l:'—',g:'отримати результат',d:''}
+    start:{l:'З чого почати',g:'запустити курс без хаосу',a:'✓ Дам покроковий план — від теми курсу до перших продажів',d:''},
+    subs:{l:'Немає підписників',g:'продавати курс без підписників',a:'✓ Учні прийдуть з реклами — підписники для цього не потрібні',d:''},
+    sell:{l:'Боюсь продавати',g:'продавати курс впевнено',a:'✓ Дам скрипт продажу і разом визначимо ціну, яку не соромно назвати',d:''},
+    tech:{l:'Немає часу на техніку',g:'запустити курс без мороки з технікою',a:'✓ Ти тільки записуєш уроки — монтаж, платформу і сайт роблю я',d:''},
+    doubt:{l:'Сумнів, що куплять',g:'запустити курс, який купують',a:'✓ Разом підберемо тему і формат, за які у твоїй ніші вже платять',d:''},
+    first:{l:'—',g:'отримати результат',a:'',d:''}
   };
 
   /* ---------- Відповіді ---------- */
@@ -495,7 +499,7 @@ window.__AM=QL?{ph:QL.ph,fn:String(QL.name||'').split(' ')[0].toLowerCase()}:{};
       var q=box.dataset.q; A[q]=b.dataset.v;
       setTimeout(function(){
         if(q==='niche'){px('QuizQ1',{niche:A.niche}); var nn=NICHE[A.niche]||NICHE.unsure; $('#aff1').textContent=nn.a; show('q2')}
-        else if(q==='stage'){px('QuizQ2',{niche:A.niche,stage:A.stage}); var gg=STAGE[A.stage]||STAGE.first; $('#q3why').innerHTML='<b>Щоб '+gg.g.replace(/(\$\d+) (\d{3})/g,'$1\u00a0$2')+':</b><br>💡 <b>Самому</b> — пів року на курс, сайт і рекламу.<br>🚀 <b>Зі мною</b> — готовий курс і система продажів за 30 днів.'; show('q3')}
+        else if(q==='stage'){px('QuizQ2',{niche:A.niche,stage:A.stage}); var gg=STAGE[A.stage]||STAGE.first; if(gg.a)$('#q3badge').textContent=gg.a; $('#q3why').innerHTML='<b>Щоб '+gg.g.replace(/(\$\d+) (\d{3})/g,'$1\u00a0$2')+':</b><br>💡 <b>Самому</b> — пів року на курс, сайт і рекламу.<br>🚀 <b>Зі мною</b> — готовий курс і система продажів за 30 днів.'; show('q3')}
         else if(A.pay==='free'){px('QuizFree',{niche:A.niche,stage:A.stage}); show('free')}
         else{px('QuizQualified',{niche:A.niche,stage:A.stage,pay:A.pay}); analyse()}
       },120);
@@ -510,8 +514,8 @@ window.__AM=QL?{ph:QL.ph,fn:String(QL.name||'').split(' ')[0].toLowerCase()}:{};
     $$('#checks li').forEach(function(el){el.classList.add('on')});
     try{var ne=(document.querySelector('[data-q=niche] .opt.sel .e')||{}).textContent||'🎓';
       var PAY={mentor:'під ключ',parts:'під ключ, частинами'};
-      if(s&&s.g&&s.l!=='—')$('#bGoal').innerHTML='✓ Скільки учнів потрібно, щоб <b>'+s.g.replace(/(\$\d+) (\d{3})/g,'$1\u00a0$2')+'</b>';
-      $('#bAns').textContent=ne+' '+n.l+'  ·  🎯 '+s.l+'  ·  🚀 '+(PAY[A.pay]||'під ключ');}catch(_){}
+      if(s&&s.g&&s.l!=='—')$('#bGoal').innerHTML='✓ Як <b>'+s.g+'</b>';
+      $('#bAns').textContent=ne+' '+n.l+'  ·  🧱 '+s.l+'  ·  🚀 '+(PAY[A.pay]||'під ключ');}catch(_){}
     px('BookOpen');setLinks();show('book');
     try{var pf=document.createElement('link');pf.rel='prefetch';pf.href='thanks.html';document.head.appendChild(pf)}catch(_){}
   }

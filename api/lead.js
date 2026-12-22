@@ -19,7 +19,10 @@ const crypto = require('crypto');
 const sha = (v) => crypto.createHash('sha256').update(String(v).trim().toLowerCase()).digest('hex');
 
 async function sendCapi(b, req, phone) {
+  // тільки за згодою людини на відстеження і з коректним eventId (потрібен для дедуплікації з браузером)
   if (!CAPI_TOKEN || !PIXEL_ID) return;
+  if (b.consent !== true) return;
+  if (!/^q[a-z0-9]{6,40}$/.test(String(b.eventId || ''))) return;
   const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || undefined;
   const user = {
     ph: phone ? [sha(phone.replace(/\D/g, ''))] : undefined,
@@ -36,19 +39,19 @@ async function sendCapi(b, req, phone) {
     ? [ { ...base, event_name: 'Contact', event_id: `${b.eventId}_Contact`, custom_data: { ...custom, method: b.messenger } } ]
     : [
     { ...base, event_name: 'Lead', event_id: `${b.eventId}_Lead`, custom_data: custom },
-    { ...base, event_name: 'Schedule', event_id: `${b.eventId}_Schedule`, custom_data: { content_name: 'kurs_pid_kliuch' } },
     { ...base, event_name: 'Contact', event_id: `${b.eventId}_Contact`, custom_data: { ...custom, method: 'form' } }
   ] };
   if (CAPI_TEST_CODE) body.test_event_code = CAPI_TEST_CODE;
+  const ac = new AbortController(); const tm = setTimeout(() => ac.abort(), 4000);
   const r = await fetch(`https://graph.facebook.com/v21.0/${PIXEL_ID}/events?access_token=${CAPI_TOKEN}`, {
-    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body)
-  });
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: ac.signal
+  }).finally(() => clearTimeout(tm));
   if (!r.ok) console.error('CAPI error', await r.text());
 }
 
 const NICHE = { expert: 'Психолог / коуч / консультант', health: 'Нутриціолог / фітнес / здоров\'я', beauty: 'Б\'юті-майстер / стиліст', teach: 'Викладач / мови / репетитор', esoteric: 'Таро / астрологія / езотерика', business: 'Бізнес / маркетинг / фінанси', craft: 'Творчість / рукоділля / кулінарія', unsure: 'Інша експертиза' };
-const STAGE = { first1000: '💵 Перші $1 000 з курсу', income: '💰 Дохід від $5 000/міс', self: '🕊 Працювати на себе' };
-const PAY   = { mentor: '🚀 Якнайшвидше з наставником', parts: '💳 З наставником, частинами' };
+const STAGE = { start: '🤔 Не знає, з чого почати', subs: '👥 Немає підписників', sell: '💬 Боїться продавати', tech: '🎬 Немає часу на техніку', doubt: '🤷 Сумнів, що курс куплять' };
+const PAY   = { mentor: '🚀 Під ключ', parts: '💳 Під ключ, частинами' };
 
 const esc = (v) => String(v ?? '').replace(/[<>&]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;' }[c])).slice(0, 300);
 
@@ -66,7 +69,7 @@ module.exports = async (req, res) => {
     const t0 = [
       `👆 <b>Натиснули «${esc(b.messenger)}»</b> — чекай повідомлення`,
       `💼 Ніша: ${esc(NICHE[b.niche] || b.niche)}`,
-      `🎯 Мета: ${esc(STAGE[b.stage] || b.stage)}`,
+      `🧱 Заважає: ${esc(STAGE[b.stage] || b.stage)}`,
       `💰 ${esc(PAY[b.pay] || b.pay)}`,
       `🌍 Пояс: ${esc(b.userTZ)}`,
       `🏷 ${esc([u0.utm_campaign, u0.utm_content].filter(Boolean).join(' / ') || 'без UTM')}`
@@ -105,7 +108,7 @@ module.exports = async (req, res) => {
     `🌍 Пояс клієнта: ${esc(b.userTZ)}`,
     ``,
     `💼 Ніша: ${esc(NICHE[b.niche] || b.niche)}`,
-    `🎯 Мета: ${esc(STAGE[b.stage] || b.stage)}`,
+    `🧱 Заважає: ${esc(STAGE[b.stage] || b.stage)}`,
     `💰 ${esc(PAY[b.pay])}`,
     ``,
     `🏷 ${esc([u.utm_campaign, u.utm_content].filter(Boolean).join(' / ') || 'без UTM')}`
@@ -119,7 +122,9 @@ module.exports = async (req, res) => {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ chat_id: CHAT_ID, text, parse_mode: 'HTML', disable_web_page_preview: true })
     });
-    if (!r.ok) throw new Error(await r.text());
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || j.ok !== true) throw new Error('TG not saved: ' + JSON.stringify(j).slice(0, 200));
+    // заявка підтверджено збережена → тільки тепер серверний Lead
     await sendCapi(b, req, phone).catch((e) => console.error('CAPI error', e));
     return res.status(200).json({ ok: true });
   } catch (e) {
