@@ -261,6 +261,11 @@ h2{font-size:1.62rem;line-height:1.1;letter-spacing:-.03em;font-weight:800}
 #s-hero .sub2{margin-top:1rem}
 #s-hero .evtitle{margin-top:.8rem!important}
 #s-q3 .why{margin-top:.9rem}
+.cbar{position:fixed;left:.6rem;right:.6rem;top:max(.5rem,env(safe-area-inset-top));z-index:60;background:#14122B;color:#fff;border-radius:14px;padding:.6rem .7rem;font-size:.78rem;line-height:1.3;display:flex;flex-direction:column;gap:.45rem;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.cbar a{color:#C9BDFF}
+.cbar div{display:flex;gap:.4rem;justify-content:flex-end}
+.cbar button{border:0;border-radius:10px;padding:.45rem .7rem;font-weight:700;font-size:.78rem;background:rgba(255,255,255,.14);color:#fff}
+.cbar button.ok{background:#6C4DF5}
 </style>
 </head>
 <body>
@@ -424,8 +429,13 @@ h2{font-size:1.62rem;line-height:1.1;letter-spacing:-.03em;font-weight:800}
   var eventId='q'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 
   /* ---------- Meta Pixel ---------- */
-  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];var go=function(){if(!t.parentNode)s.parentNode.insertBefore(t,s)};if(b.readyState==='complete')go();else{f.addEventListener('load',go);setTimeout(go,2500)}}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-  var PXON=/^\d{10,20}$/.test(String(C.PIXEL_ID||'')); if(PXON){fbq('set','autoConfig',false,C.PIXEL_ID); fbq('init',C.PIXEL_ID,window.__AM||{}); fbq('track','PageView');}
+  var PXID=/^\d{10,20}$/.test(String(C.PIXEL_ID||''))?String(C.PIXEL_ID):'', PXON=false;
+  function consent(){try{return localStorage.getItem('q_consent')||''}catch(e){return ''}}
+  window.qPxOn=function(){return PXON};
+  window.qLoadPixel=function(){ if(PXON)return true; if(!PXID||consent()!=='granted')return false;
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];var go=function(){if(!t.parentNode)s.parentNode.insertBefore(t,s)};if(b.readyState==='complete')go();else{f.addEventListener('load',go);setTimeout(go,2500)}}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('set','autoConfig',false,PXID); fbq('init',PXID,window.__AM||{}); fbq('track','PageView'); PXON=true; return true; };
+  window.qLoadPixel();
   function px(n,d,std){if(!PXON)return;try{std?fbq('track',n,d||{},{eventID:eventId+'_'+n}):fbq('trackCustom',n,d||{})}catch(e){}}
 
   var qs=new URLSearchParams(location.search), utm={};
@@ -580,7 +590,7 @@ h2{font-size:1.62rem;line-height:1.1;letter-spacing:-.03em;font-weight:800}
       try{
         var ck=function(n){var x=document.cookie.match('(?:^|; )'+n+'=([^;]*)');return x?x[1]:''};
         var fbc=ck('_fbc')||(utm.fbclid?'fb.1.'+Date.now()+'.'+utm.fbclid:'');
-        var body=JSON.stringify({type:'click',messenger:m,niche:A.niche,stage:A.stage,pay:A.pay,utm:utm,eventId:eventId,fbp:ck('_fbp'),fbc:fbc,page:location.href,userTZ:userTZ});
+        var body=JSON.stringify({type:'click',consent:consent()==='granted',messenger:m,niche:A.niche,stage:A.stage,pay:A.pay,utm:utm,eventId:eventId,fbp:ck('_fbp'),fbc:fbc,page:location.href,userTZ:userTZ});
         fetch(C.LEAD_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:body,keepalive:true}).catch(function(){});
       }catch(e){}
     });
@@ -588,23 +598,35 @@ h2{font-size:1.62rem;line-height:1.1;letter-spacing:-.03em;font-weight:800}
   /* ---------- Відправка ---------- */
   var sending=false;
   $('#form').addEventListener('submit',function(e){
-    e.preventDefault(); if(sending)return;
+    e.preventDefault(); if(sending)return; px('FormTry');
     var name=$('#name').value.trim(), phone=$('#phone').value.replace(/\D/g,''), ok=true;
     [['#name',name.length>=2],['#phone',phone.length>=6&&phone.length<=14]].forEach(function(x){$(x[0]).classList.toggle('err',!x[1]);if(!x[1])ok=false});
-    if(!ok){$('#formMsg').textContent='Заповни, будь ласка, виділені поля';return}
+    if(!ok){px('FormError',{field:(name.length<2?'name ':'')+((phone.length<6||phone.length>14)?'phone':'')});$('#formMsg').textContent='Заповни, будь ласка, виділені поля';return}
     if($('#hp').value)return;
     $('#formMsg').textContent=''; sending=true; var btn=$('#submit'); btn.disabled=true; btn.firstChild.textContent='Бронюю… ';
     var d=daySel.value!==''?days[+daySel.value]:null, t=timeSel.value;
     var ck=function(n){var m=document.cookie.match('(?:^|; )'+n+'=([^;]*)');return m?m[1]:''};
     var fbc=ck('_fbc')||(utm.fbclid?'fb.1.'+Date.now()+'.'+utm.fbclid:'');
-    var payload={fbp:ck('_fbp'),fbc:fbc,name:name,phone:code.value+phone,messenger:msgr,day:d?d.label:'',date:d?d.iso:'',time:t,tz:C.BOOK_TZ,userTZ:userTZ,niche:A.niche,stage:A.stage,pay:A.pay,utm:utm,eventId:eventId,page:location.href};
+    var payload={consent:consent()==='granted',fbp:ck('_fbp'),fbc:fbc,name:name,phone:code.value+phone,messenger:msgr,day:d?d.label:'',date:d?d.iso:'',time:t,tz:C.BOOK_TZ,userTZ:userTZ,niche:A.niche,stage:A.stage,pay:A.pay,utm:utm,eventId:eventId,page:location.href};
     fetch(C.LEAD_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),keepalive:true})
       .then(function(r){if(!r.ok)throw 0;
         try{sessionStorage.setItem('q_lead',JSON.stringify({name:name,ph:(code.value+phone).replace(/\D/g,''),eventId:eventId,niche:A.niche,stage:A.stage,pay:A.pay,when:(d?d.label:'')+(t?' '+t:'')}))}catch(_){} location.href='thanks.html';
       })
-      .catch(function(){sending=false;btn.disabled=false;btn.firstChild.textContent='Записатися на діагностику ';$('#formMsg').textContent='Не вдалося відправити. Перевір інтернет і спробуй ще раз.'});
+      .catch(function(){px('FormFail');sending=false;btn.disabled=false;btn.firstChild.textContent='Записатися на діагностику ';$('#formMsg').textContent='Не вдалося відправити. Перевір інтернет і спробуй ще раз.'});
   });
 })();
 </script>
+<script>(function(){ /* згода на cookies / відстеження */
+ var k='q_consent',v=''; try{v=localStorage.getItem(k)||''}catch(e){}
+ if(v)return;
+ var bar=document.createElement('div'); bar.className='cbar'; bar.setAttribute('role','dialog'); bar.setAttribute('aria-label','Згода на cookies');
+ bar.innerHTML='<span>🍪 Використовуємо cookies для аналітики й реклами. <a href="privacy.html" target="_blank" rel="noopener">Детальніше</a></span><div><button type="button" data-c="denied">Лише необхідні</button><button type="button" class="ok" data-c="granted">Прийняти</button></div>';
+ bar.addEventListener('click',function(e){var b=e.target.closest('button'); if(!b)return; var c=b.getAttribute('data-c');
+  try{localStorage.setItem(k,c)}catch(_){}
+  if(bar.parentNode)bar.parentNode.removeChild(bar);
+  if(c==='granted'){ if(window.qLoadPixel)window.qLoadPixel(); if(window.qOnConsent)window.qOnConsent(); }
+ });
+ document.body.appendChild(bar);
+})();</script>
 </body>
 </html>
