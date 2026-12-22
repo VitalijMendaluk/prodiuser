@@ -261,6 +261,11 @@ h2{font-size:1.62rem;line-height:1.1;letter-spacing:-.03em;font-weight:800}
 #s-hero .sub2{margin-top:1rem}
 #s-hero .evtitle{margin-top:.8rem!important}
 #s-q3 .why{margin-top:.9rem}
+.cbar{position:fixed;left:.6rem;right:.6rem;top:max(.5rem,env(safe-area-inset-top));z-index:60;background:#14122B;color:#fff;border-radius:14px;padding:.6rem .7rem;font-size:.78rem;line-height:1.3;display:flex;flex-direction:column;gap:.45rem;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.cbar a{color:#C9BDFF}
+.cbar div{display:flex;gap:.4rem;justify-content:flex-end}
+.cbar button{border:0;border-radius:10px;padding:.45rem .7rem;font-weight:700;font-size:.78rem;background:rgba(255,255,255,.14);color:#fff}
+.cbar button.ok{background:#6C4DF5}
 </style>
 </head>
 <body>
@@ -428,8 +433,13 @@ window.__AM=QL?{ph:QL.ph,fn:String(QL.name||'').split(' ')[0].toLowerCase()}:{};
   var eventId='q'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 
   /* ---------- Meta Pixel ---------- */
-  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];var go=function(){if(!t.parentNode)s.parentNode.insertBefore(t,s)};if(b.readyState==='complete')go();else{f.addEventListener('load',go);setTimeout(go,2500)}}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-  var PXON=/^\d{10,20}$/.test(String(C.PIXEL_ID||'')); if(PXON){fbq('set','autoConfig',false,C.PIXEL_ID); fbq('init',C.PIXEL_ID,window.__AM||{}); fbq('track','PageView');}
+  var PXID=/^\d{10,20}$/.test(String(C.PIXEL_ID||''))?String(C.PIXEL_ID):'', PXON=false;
+  function consent(){return 'granted'} /* банер згоди вимкнено 22.12 */
+  window.qPxOn=function(){return PXON};
+  window.qLoadPixel=function(){ if(PXON)return true; if(!PXID||consent()!=='granted')return false;
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];var go=function(){if(!t.parentNode)s.parentNode.insertBefore(t,s)};if(b.readyState==='complete')go();else{f.addEventListener('load',go);setTimeout(go,2500)}}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('set','autoConfig',false,PXID); fbq('init',PXID,window.__AM||{}); fbq('track','PageView'); PXON=true; return true; };
+  window.qLoadPixel();
   function px(n,d,std){if(!PXON)return;try{std?fbq('track',n,d||{},{eventID:eventId+'_'+n}):fbq('trackCustom',n,d||{})}catch(e){}}
 
   var qs=new URLSearchParams(location.search), utm={};
@@ -584,7 +594,7 @@ window.__AM=QL?{ph:QL.ph,fn:String(QL.name||'').split(' ')[0].toLowerCase()}:{};
       try{
         var ck=function(n){var x=document.cookie.match('(?:^|; )'+n+'=([^;]*)');return x?x[1]:''};
         var fbc=ck('_fbc')||(utm.fbclid?'fb.1.'+Date.now()+'.'+utm.fbclid:'');
-        var body=JSON.stringify({type:'click',messenger:m,niche:A.niche,stage:A.stage,pay:A.pay,utm:utm,eventId:eventId,fbp:ck('_fbp'),fbc:fbc,page:location.href,userTZ:userTZ});
+        var body=JSON.stringify({type:'click',consent:consent()==='granted',messenger:m,niche:A.niche,stage:A.stage,pay:A.pay,utm:utm,eventId:eventId,fbp:ck('_fbp'),fbc:fbc,page:location.href,userTZ:userTZ});
         fetch(C.LEAD_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:body,keepalive:true}).catch(function(){});
       }catch(e){}
     });
@@ -601,7 +611,7 @@ window.__AM=QL?{ph:QL.ph,fn:String(QL.name||'').split(' ')[0].toLowerCase()}:{};
     var d=daySel.value!==''?days[+daySel.value]:null, t=timeSel.value;
     var ck=function(n){var m=document.cookie.match('(?:^|; )'+n+'=([^;]*)');return m?m[1]:''};
     var fbc=ck('_fbc')||(utm.fbclid?'fb.1.'+Date.now()+'.'+utm.fbclid:'');
-    var payload={fbp:ck('_fbp'),fbc:fbc,name:name,phone:code.value+phone,messenger:msgr,day:d?d.label:'',date:d?d.iso:'',time:t,tz:C.BOOK_TZ,userTZ:userTZ,niche:A.niche,stage:A.stage,pay:A.pay,utm:utm,eventId:eventId,page:location.href};
+    var payload={consent:consent()==='granted',fbp:ck('_fbp'),fbc:fbc,name:name,phone:code.value+phone,messenger:msgr,day:d?d.label:'',date:d?d.iso:'',time:t,tz:C.BOOK_TZ,userTZ:userTZ,niche:A.niche,stage:A.stage,pay:A.pay,utm:utm,eventId:eventId,page:location.href};
     fetch(C.LEAD_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),keepalive:true})
       .then(function(r){if(!r.ok)throw 0;
         try{sessionStorage.setItem('q_lead',JSON.stringify({name:name,ph:(code.value+phone).replace(/\D/g,''),eventId:eventId,niche:A.niche,stage:A.stage,pay:A.pay,when:(d?d.label:'')+(t?' '+t:'')}))}catch(_){} location.href='thanks.html';
@@ -611,13 +621,22 @@ window.__AM=QL?{ph:QL.ph,fn:String(QL.name||'').split(' ')[0].toLowerCase()}:{};
 })();
 </script>
 <script>(function(){ if(!window.QL)return; var L=QL, C=window.CONFIG, q=function(s){return document.querySelector(s)};
+ /* сюди потрапляємо тільки після відповіді сервера {ok:true} = заявка збережена в Telegram-групі */
  try{sessionStorage.removeItem('q_lead')}catch(e){}
- if(/^\d{10,20}$/.test(String(C.PIXEL_ID||''))){ var d={content_name:'kurs_pid_kliuch',niche:L.niche,stage:L.stage,pay:L.pay};
-  fbq('track','Lead',d,{eventID:L.eventId+'_Lead'}); fbq('track','Contact',{method:'form'},{eventID:L.eventId+'_Contact'}); fbq('track','Schedule',{content_name:'kurs_pid_kliuch'},{eventID:L.eventId+'_Schedule'}); }
+ var key='q_lead_fired_'+L.eventId, fired=false;
+ try{ if(localStorage.getItem(key)) fired=true }catch(e){}
+ function fireLead(){
+  if(fired||!window.qPxOn||!window.qPxOn())return;
+  var d={content_name:'kurs_pid_kliuch',niche:L.niche,stage:L.stage,pay:L.pay};
+  fbq('track','Lead',d,{eventID:L.eventId+'_Lead'});
+  fbq('track','Contact',{method:'form'},{eventID:L.eventId+'_Contact'});
+  fired=true; try{localStorage.setItem(key,'1')}catch(e){}
+ }
+ window.qOnConsent=fireLead; fireLead();
  [].forEach.call(document.querySelectorAll('.screen'),function(x){x.classList.toggle('on',x.id==='s-thanks')});
  if(q('#tName'))q('#tName').textContent=L.name; if(q('#tWhen'))q('#tWhen').textContent='Заявку прийнято ✅';
  if(q('#tVia'))q('#tVia').textContent='Безкоштовна діагностика · онлайн'; if(q('#tReply'))q('#tReply').textContent=C.REPLY_WITHIN;
- if(q('#tMsgr'))q('#tMsgr').textContent='месенджер або зателефоную'; if(q('#tScripts'))q('#tScripts').href=C.TG_FREE;
+ if(q('#tMsgr'))q('#tMsgr').textContent='месенджер або зателефоную';
 })();</script>
 <script>(function(){ /* кнопки месенджерів — тільки тут, ПІСЛЯ заявки */
  var L=window.QL; var box=document.querySelector('#s-thanks .bottom'); if(!box)return;
@@ -627,7 +646,7 @@ window.__AM=QL?{ph:QL.ph,fn:String(QL.name||'').split(' ')[0].toLowerCase()}:{};
  var row=document.createElement('div'); row.className='mrow';
  [['tg','Telegram','https://t.me/vmendaliuk?text='+txt],['wa','WhatsApp','https://wa.me/48735184537?text='+txt]].forEach(function(b){
   var a=document.createElement('a'); a.className='mbtn '+b[0]; a.target='_blank'; a.rel='noopener'; a.href=b[2]; a.textContent=b[1];
-  a.addEventListener('click',function(){ try{ if(/^\d{10,20}$/.test(String(window.CONFIG.PIXEL_ID||''))) fbq('trackCustom','Thanks'+b[1]); }catch(e){} });
+  a.addEventListener('click',function(){ try{ if(window.qPxOn&&window.qPxOn()) fbq('trackCustom','Thanks'+b[1]); }catch(e){} });
   row.appendChild(a); });
  w.appendChild(row); box.parentNode.insertBefore(w,box);
 })();</script>

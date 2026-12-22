@@ -430,7 +430,7 @@ h2{font-size:1.62rem;line-height:1.1;letter-spacing:-.03em;font-weight:800}
 
   /* ---------- Meta Pixel ---------- */
   var PXID=/^\d{10,20}$/.test(String(C.PIXEL_ID||''))?String(C.PIXEL_ID):'', PXON=false;
-  function consent(){try{return localStorage.getItem('q_consent')||''}catch(e){return ''}}
+  function consent(){return 'granted'} /* банер згоди вимкнено 22.12 */
   window.qPxOn=function(){return PXON};
   window.qLoadPixel=function(){ if(PXON)return true; if(!PXID||consent()!=='granted')return false;
     !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];var go=function(){if(!t.parentNode)s.parentNode.insertBefore(t,s)};if(b.readyState==='complete')go();else{f.addEventListener('load',go);setTimeout(go,2500)}}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
@@ -616,17 +616,5 @@ h2{font-size:1.62rem;line-height:1.1;letter-spacing:-.03em;font-weight:800}
   });
 })();
 </script>
-<script>(function(){ /* згода на cookies / відстеження */
- var k='q_consent',v=''; try{v=localStorage.getItem(k)||''}catch(e){}
- if(v)return;
- var bar=document.createElement('div'); bar.className='cbar'; bar.setAttribute('role','dialog'); bar.setAttribute('aria-label','Згода на cookies');
- bar.innerHTML='<span>🍪 Використовуємо cookies для аналітики й реклами. <a href="privacy.html" target="_blank" rel="noopener">Детальніше</a></span><div><button type="button" data-c="denied">Лише необхідні</button><button type="button" class="ok" data-c="granted">Прийняти</button></div>';
- bar.addEventListener('click',function(e){var b=e.target.closest('button'); if(!b)return; var c=b.getAttribute('data-c');
-  try{localStorage.setItem(k,c)}catch(_){}
-  if(bar.parentNode)bar.parentNode.removeChild(bar);
-  if(c==='granted'){ if(window.qLoadPixel)window.qLoadPixel(); if(window.qOnConsent)window.qOnConsent(); }
- });
- document.body.appendChild(bar);
-})();</script>
 </body>
 </html>
